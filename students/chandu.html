@@ -5,47 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chandu | Students Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
 </head>
-<body>
+<body class="t-chandu">
 
-  <!-- ===== Navbar (do not change) ===== -->
+  <!-- =================== Navbar (shared — do not change) =================== -->
   <nav class="navbar">
     <div class="container">
-      <a href="../index.html" class="logo">Students<span>Portal</span></a>
+      <a href="../index.html" class="logo"><span class="logo-mark">S</span>Students <em>Portal</em></a>
 
-      <button class="menu-btn" aria-label="Open menu">&#9776;</button>
+      <button type="button" class="menu-btn" aria-label="Open menu">&#9776;</button>
 
       <ul class="nav-links">
         <li><a href="../index.html">Home</a></li>
         <li class="dropdown">
-          <button class="dropdown-toggle active" aria-expanded="false">
-            Students <span class="caret">&#9662;</span>
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">
+            Students
+            <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5l3 3 3-3"/></svg>
           </button>
           <ul class="dropdown-menu">
-            <li><a href="vijay.html"><span class="avatar">V</span>Vijay</a></li>
-            <li><a href="swapnakala.html"><span class="avatar">S</span>Swapnakala</a></li>
-            <li><a href="bhaskar.html"><span class="avatar">B</span>Bhaskar</a></li>
-            <li><a href="chandu.html"><span class="avatar">C</span>Chandu</a></li>
+            <li class="menu-label">The team</li>
+            <li><a href="vijay.html" class="t-vijay"><span class="avatar">V</span><span><span class="name">Vijay</span><span class="sub">branch: vijay</span></span></a></li>
+            <li><a href="swapnakala.html" class="t-swapnakala"><span class="avatar">S</span><span><span class="name">Swapnakala</span><span class="sub">branch: swapnakala</span></span></a></li>
+            <li><a href="bhaskar.html" class="t-bhaskar"><span class="avatar">B</span><span><span class="name">Bhaskar</span><span class="sub">branch: bhaskar</span></span></a></li>
+            <li><a href="chandu.html" class="t-chandu"><span class="avatar">C</span><span><span class="name">Chandu</span><span class="sub">branch: chandu</span></span></a></li>
           </ul>
         </li>
       </ul>
     </div>
   </nav>
 
-  <!-- ===== Chandu's page header ===== -->
-  <header class="page-header">
+  <!-- =================== Page header =================== -->
+  <header class="page-hero">
     <div class="container">
-      <div class="avatar">C</div>
-      <h1>Chandu</h1>
-      <p>Student Developer</p>
+      <a href="../index.html#students" class="back">&larr; All students</a>
+      <div class="page-banner"></div>
+      <div class="page-id">
+        <span class="avatar">C</span>
+        <div>
+          <h1>Chandu</h1>
+          <p>Student Developer <span class="chip">chandu</span></p>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <!--
-      👋 Hi Chandu! This is YOUR page.
+      Hi Chandu! This is YOUR page.
       1. Create your branch:   git checkout -b chandu
       2. Build your page here (About me, Skills, Projects, Contact ...)
       3. Push:                  git push -u origin chandu
@@ -53,13 +62,14 @@
     -->
     <div class="empty-state">
       <h2>Coming soon</h2>
-      <p>Chandu is building this page. Check back later!</p>
+      <p>Chandu is building this page. Check back later.</p>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      &copy; <span id="year"></span> Students Portal
+      <span>&copy; <span id="year"></span> Students Portal</span>
+      <a href="../index.html">Back to home</a>
     </div>
   </footer>
 

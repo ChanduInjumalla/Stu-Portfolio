@@ -5,118 +5,206 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Students Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <!-- ===== Navbar ===== -->
+  <!-- =================== Navbar =================== -->
   <nav class="navbar">
     <div class="container">
-      <a href="index.html" class="logo">Students<span>Portal</span></a>
+      <a href="index.html" class="logo"><span class="logo-mark">S</span>Students <em>Portal</em></a>
 
-      <button class="menu-btn" aria-label="Open menu">&#9776;</button>
+      <button type="button" class="menu-btn" aria-label="Open menu">&#9776;</button>
 
       <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
         <li class="dropdown">
-          <button class="dropdown-toggle" aria-expanded="false">
-            Students <span class="caret">&#9662;</span>
+          <button type="button" class="dropdown-toggle" aria-expanded="false">
+            Students
+            <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5l3 3 3-3"/></svg>
           </button>
           <ul class="dropdown-menu">
-            <li><a href="students/vijay.html"><span class="avatar">V</span>Vijay</a></li>
-            <li><a href="students/swapnakala.html"><span class="avatar">S</span>Swapnakala</a></li>
-            <li><a href="students/bhaskar.html"><span class="avatar">B</span>Bhaskar</a></li>
-            <li><a href="students/chandu.html"><span class="avatar">C</span>Chandu</a></li>
+            <li class="menu-label">The team</li>
+            <li><a href="students/vijay.html" class="t-vijay"><span class="avatar">V</span><span><span class="name">Vijay</span><span class="sub">branch: vijay</span></span></a></li>
+            <li><a href="students/swapnakala.html" class="t-swapnakala"><span class="avatar">S</span><span><span class="name">Swapnakala</span><span class="sub">branch: swapnakala</span></span></a></li>
+            <li><a href="students/bhaskar.html" class="t-bhaskar"><span class="avatar">B</span><span><span class="name">Bhaskar</span><span class="sub">branch: bhaskar</span></span></a></li>
+            <li><a href="students/chandu.html" class="t-chandu"><span class="avatar">C</span><span><span class="name">Chandu</span><span class="sub">branch: chandu</span></span></a></li>
           </ul>
         </li>
       </ul>
     </div>
   </nav>
 
-  <!-- ===== Hero ===== -->
+  <!-- =================== Hero =================== -->
   <header class="hero">
-    <div class="container">
-      <span class="badge">Learning by building</span>
-      <h1>Welcome to the <span>Students Portal</span></h1>
-      <p>
-        One home, four builders. Each student owns their own page, works on
-        their own branch, and ships it to the team.
-      </p>
-      <a href="#students" class="btn btn-primary">Meet the Students</a>
-      <a href="#about" class="btn btn-ghost">How it works</a>
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow reveal">Students Portal &middot; 2026</span>
+        <h1 class="reveal d1">Four students.<br />One repo. <em>Built together.</em></h1>
+        <p class="hero-lead reveal d2">
+          A shared space where every student owns a page, works on their own
+          branch, and learns to ship real work as a team.
+        </p>
+        <div class="hero-actions reveal d3">
+          <a href="#students" class="btn btn-primary">Meet the students <span class="arrow">&rarr;</span></a>
+          <a href="#workflow" class="btn btn-ghost">How it works</a>
+        </div>
+
+        <div class="hero-stats reveal d3">
+          <div><strong>04</strong><span>Students</span></div>
+          <div><strong>04</strong><span>Branches</span></div>
+          <div><strong>01</strong><span>Shared main</span></div>
+        </div>
+      </div>
+
+      <!-- Repo / branches illustration -->
+      <div class="repo-card reveal d2" aria-hidden="true">
+        <div class="repo-head">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="title">Stu-Portfolio / branches</span>
+        </div>
+        <div class="repo-body">
+          <svg viewBox="0 0 420 300" fill="none">
+            <!-- main line -->
+            <line x1="40" y1="20" x2="40" y2="285" stroke="#1c1f23" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="54" y="26" class="branch-label" fill="#1c1f23" font-weight="500">main</text>
+
+            <!-- branches -->
+            <path class="draw" d="M40 60 C 90 60, 90 85, 140 85 L 250 85" stroke="#1f3a5f" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="draw" d="M40 120 C 90 120, 90 145, 140 145 L 250 145" stroke="#a14f36" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="draw" d="M40 180 C 90 180, 90 205, 140 205 L 250 205" stroke="#3c6a52" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="draw" d="M40 240 C 90 240, 90 265, 140 265 L 250 265" stroke="#8f6418" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- commits on main -->
+            <circle cx="40" cy="60" r="6" fill="#fff" stroke="#1c1f23" stroke-width="2.5"/>
+            <circle cx="40" cy="120" r="6" fill="#fff" stroke="#1c1f23" stroke-width="2.5"/>
+            <circle cx="40" cy="180" r="6" fill="#fff" stroke="#1c1f23" stroke-width="2.5"/>
+            <circle cx="40" cy="240" r="6" fill="#fff" stroke="#1c1f23" stroke-width="2.5"/>
+
+            <!-- commits on branches -->
+            <circle cx="180" cy="85" r="5" fill="#1f3a5f"/>
+            <circle cx="250" cy="85" r="7" fill="#fff" stroke="#1f3a5f" stroke-width="2.5"/>
+            <circle cx="180" cy="145" r="5" fill="#a14f36"/>
+            <circle cx="250" cy="145" r="7" fill="#fff" stroke="#a14f36" stroke-width="2.5"/>
+            <circle cx="180" cy="205" r="5" fill="#3c6a52"/>
+            <circle cx="250" cy="205" r="7" fill="#fff" stroke="#3c6a52" stroke-width="2.5"/>
+            <circle cx="180" cy="265" r="5" fill="#8f6418"/>
+            <circle cx="250" cy="265" r="7" fill="#fff" stroke="#8f6418" stroke-width="2.5"/>
+
+            <!-- labels -->
+            <rect x="268" y="72" width="78" height="26" rx="13" fill="#e3eaf3"/>
+            <text x="307" y="89.5" text-anchor="middle" class="branch-label" fill="#1f3a5f">vijay</text>
+            <rect x="268" y="132" width="118" height="26" rx="13" fill="#f6e4dc"/>
+            <text x="327" y="149.5" text-anchor="middle" class="branch-label" fill="#a14f36">swapnakala</text>
+            <rect x="268" y="192" width="90" height="26" rx="13" fill="#e1ede5"/>
+            <text x="313" y="209.5" text-anchor="middle" class="branch-label" fill="#3c6a52">bhaskar</text>
+            <rect x="268" y="252" width="82" height="26" rx="13" fill="#f4e9d4"/>
+            <text x="309" y="269.5" text-anchor="middle" class="branch-label" fill="#8f6418">chandu</text>
+          </svg>
+        </div>
+        <div class="repo-foot">
+          <span class="live">4 branches in progress</span>
+          <span>merging into main</span>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- ===== Students ===== -->
-  <section id="students">
+  <!-- =================== Students =================== -->
+  <section id="students" class="alt">
     <div class="container">
-      <div class="section-title">
-        <h2>Our Students</h2>
-        <p>Click a card to visit their page.</p>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">The team</span>
+          <h2 class="reveal d1">Meet the students</h2>
+        </div>
+        <p class="reveal d2">Each student designs and builds their own page. Pick a card to see their work.</p>
       </div>
 
       <div class="student-grid">
-        <a href="students/vijay.html" class="student-card">
-          <div class="avatar">V</div>
+        <a href="students/vijay.html" class="student-card t-vijay reveal">
+          <span class="num">01</span>
+          <span class="avatar">V</span>
           <h3>Vijay</h3>
-          <p>Student Developer</p>
-          <span class="link">View page &rarr;</span>
+          <span class="role">Student Developer</span>
+          <div class="card-foot"><span class="chip">vijay</span><span class="go">&rarr;</span></div>
         </a>
-        <a href="students/swapnakala.html" class="student-card">
-          <div class="avatar">S</div>
+        <a href="students/swapnakala.html" class="student-card t-swapnakala reveal d1">
+          <span class="num">02</span>
+          <span class="avatar">S</span>
           <h3>Swapnakala</h3>
-          <p>Student Developer</p>
-          <span class="link">View page &rarr;</span>
+          <span class="role">Student Developer</span>
+          <div class="card-foot"><span class="chip">swapnakala</span><span class="go">&rarr;</span></div>
         </a>
-        <a href="students/bhaskar.html" class="student-card">
-          <div class="avatar">B</div>
+        <a href="students/bhaskar.html" class="student-card t-bhaskar reveal d2">
+          <span class="num">03</span>
+          <span class="avatar">B</span>
           <h3>Bhaskar</h3>
-          <p>Student Developer</p>
-          <span class="link">View page &rarr;</span>
+          <span class="role">Student Developer</span>
+          <div class="card-foot"><span class="chip">bhaskar</span><span class="go">&rarr;</span></div>
         </a>
-        <a href="students/chandu.html" class="student-card">
-          <div class="avatar">C</div>
+        <a href="students/chandu.html" class="student-card t-chandu reveal d3">
+          <span class="num">04</span>
+          <span class="avatar">C</span>
           <h3>Chandu</h3>
-          <p>Student Developer</p>
-          <span class="link">View page &rarr;</span>
+          <span class="role">Student Developer</span>
+          <div class="card-foot"><span class="chip">chandu</span><span class="go">&rarr;</span></div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ===== How it works ===== -->
-  <section id="about" class="alt">
+  <!-- =================== Workflow =================== -->
+  <section id="workflow">
     <div class="container">
-      <div class="section-title">
-        <h2>How it works</h2>
-        <p>A simple Git workflow to practise teamwork.</p>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">Workflow</span>
+          <h2 class="reveal d1">How it works</h2>
+        </div>
+        <p class="reveal d2">A simple Git routine to practise real teamwork, one branch at a time.</p>
       </div>
 
-      <div class="features">
-        <div class="feature">
-          <span class="step">01</span>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="n">01</span>
           <h3>Create your branch</h3>
-          <p>Every student creates a branch with their own name, e.g. <code>vijay</code>.</p>
+          <p>Start from <code>main</code> and make a branch with your own name, like <code>vijay</code>.</p>
         </div>
-        <div class="feature">
-          <span class="step">02</span>
+        <div class="step reveal d1">
+          <span class="n">02</span>
           <h3>Build your page</h3>
-          <p>Edit only your file inside the <code>students/</code> folder.</p>
+          <p>Edit only your own file inside <code>students/</code> so nobody's work collides.</p>
         </div>
-        <div class="feature">
-          <span class="step">03</span>
-          <h3>Open a Pull Request</h3>
-          <p>Push your branch and raise a PR to merge into <code>main</code>.</p>
+        <div class="step reveal d2">
+          <span class="n">03</span>
+          <h3>Open a pull request</h3>
+          <p>Push your branch, open a PR into <code>main</code>, and get it reviewed and merged.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Footer ===== -->
+  <!-- =================== CTA =================== -->
+  <section class="pt-0">
+    <div class="container">
+      <div class="cta reveal">
+        <div>
+          <h2>Ready to build your page?</h2>
+          <p>Clone the repo, create your branch, and start shipping.</p>
+        </div>
+        <a href="https://github.com/ChanduInjumalla/Stu-Portfolio" target="_blank" rel="noopener" class="btn">View on GitHub &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== Footer =================== -->
   <footer>
     <div class="container">
-      &copy; <span id="year"></span> Students Portal &middot; Built together, one branch at a time.
+      <span>&copy; <span id="year"></span> Students Portal</span>
+      <span>Built together, one branch at a time.</span>
     </div>
   </footer>
 
