@@ -5,6 +5,15 @@ Each of you has **one empty page** in this website. Your task is to turn that pa
 
 ---
 
+> 🔄 **Don't see the latest README on your branch?** Run this on **your own branch** to pull in the updates from `main`:
+>
+> ```bash
+> git checkout <your-name>
+> git pull origin main
+> ```
+
+---
+
 ## 🎯 Your Task (in one line)
 
 > **Build your personal portfolio inside YOUR OWN HTML file, on YOUR OWN branch, and send a Pull Request.**
@@ -41,6 +50,82 @@ Each of you has **one empty page** in this website. Your task is to turn that pa
 - Or you can **use AI agents / tools** (Claude, ChatGPT, Copilot, Cursor, etc.) 🤖
 
 **Either way is fine.** The only requirement: **the final result must be a proper portfolio**, and it must live inside **your own HTML file**.
+
+---
+
+## 🆓 No paid AI plan? Use Mistral Vibe (free)
+
+Mistral Vibe is a free AI coding agent that runs in your terminal.
+
+### 1. Get a free API key
+
+1. Sign up at <https://console.mistral.ai> (the free plan is fine)
+2. Go to **Code → Vibe CLI** and create an API key
+3. Copy the key and keep it private. **Never** put it in any file in this repo.
+
+### 2. Install Vibe
+
+**🍎 Mac / Linux:** open **Terminal** and run:
+
+```bash
+curl -LsSf https://mistral.ai/vibe/install.sh | bash
+```
+
+**🪟 Windows:** open **PowerShell** and run this first:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Then **close and reopen PowerShell**, and run:
+
+```powershell
+uv tool install mistral-vibe
+```
+
+**Check it worked (Mac and Windows):**
+
+```bash
+vibe --version
+```
+
+> If `vibe` is "not found", close and reopen your terminal once.
+> To install manually with `uv` or `pip`, you need Python 3.12 or newer.
+
+### 3. Start Vibe inside the project, on YOUR branch
+
+```bash
+cd Stu-Portfolio
+git checkout swapnakala      # your own branch name
+vibe
+```
+
+The first time, it asks for your API key. Paste it in.
+To change the key later, run `vibe --setup`.
+
+### 4. Paste this prompt into Vibe (change the name and details)
+
+```text
+Read README.md first and follow its rules strictly.
+Build my personal portfolio ONLY inside students/swapnakala.html.
+Do not edit any other file. Keep the existing navbar exactly as it is.
+Put all custom CSS in a <style> tag and JS in a <script> tag inside my file.
+Make it clean, light and professional, matching the site's style.
+Sections: About, Skills, Projects, Education, Contact.
+My details: <paste your resume text here>
+```
+
+### 5. Check before you push
+
+```bash
+git status
+```
+
+Only **your own** file (`students/<your-name>.html`) should be listed as changed.
+If any other file shows up, undo it with `git restore <file-name>`.
+Then push as shown in **Step 6** below.
+
+> ℹ️ The free plan has usage limits. One portfolio page fits easily, but a very long session may hit the limit.
 
 ---
 
