@@ -1,4 +1,4 @@
-# 🎓 Students Portal: Build Your Portfolio
+# 🎓 Blueudyog Team Portal: Build Your Portfolio
 
 Welcome! This is our team website. The **home page is already done**.
 Each of you has **one empty page** in this website. Your task is to turn that page into **your own portfolio**.
@@ -22,7 +22,7 @@ Each of you has **one empty page** in this website. Your task is to turn that pa
 
 ## 👤 Who works on what
 
-| Student     | Your branch  | Your ONLY file to edit       |
+| Employee    | Your branch  | Your ONLY file to edit       |
 |-------------|--------------|------------------------------|
 | Vijay       | `vijay`      | `students/vijay.html`        |
 | Swapnakala  | `swapnakala` | `students/swapnakala.html`   |
@@ -176,7 +176,7 @@ The branch with a `*` is the one you're on. It must be **your name**, not `main`
 ### Step 5: Build your portfolio
 
 Open the folder in VS Code and edit **only** `students/<your-name>.html`.
-To preview, just open `index.html` in your browser and pick your name from the **Students** menu.
+To preview, just open `index.html` in your browser and pick your name from the **Employees** menu.
 
 ### Step 6: Save your work and push
 

@@ -1,4 +1,4 @@
-// ===== Students Portal — navbar, dropdown, reveal =====
+// ===== Blueudyog Team Portal — navbar, dropdown, reveal =====
 document.addEventListener("DOMContentLoaded", () => {
   const navbar = document.querySelector(".navbar");
   const dropdown = document.querySelector(".dropdown");
