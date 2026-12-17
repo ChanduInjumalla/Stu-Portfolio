@@ -3,11 +3,266 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chandu | Students Portal</title>
+  <title>Chandu Injumalla | Students Portal</title>
+  <meta name="description" content="Chandu Injumalla: Python Developer working with Python, SQL, automation and data tools." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
+
+  <!-- ===== Chandu's own styles (scoped with the cp- prefix) ===== -->
+  <style>
+    .cp-hero { padding: 64px 0 0; }
+
+    .cp-intro {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 56px;
+      align-items: end;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cp-intro h1 {
+      font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+      margin: 20px 0 18px;
+    }
+    .cp-intro h1 em { color: var(--tone); }
+    .cp-lead { max-width: 560px; font-size: 1.1rem; color: var(--muted); }
+
+    .cp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+    .cp-id-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .cp-id-top {
+      height: 92px;
+      background:
+        radial-gradient(rgba(28, 31, 35, 0.08) 1px, transparent 1px) 0 0 / 16px 16px,
+        var(--tone-soft);
+    }
+    .cp-id-body { padding: 0 26px 24px; }
+    .cp-id-body .avatar {
+      width: 84px;
+      height: 84px;
+      margin-top: -42px;
+      font-size: 2rem;
+      background: var(--surface);
+      border: 4px solid var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .cp-id-body h2 { font-size: 1.35rem; margin-top: 14px; }
+    .cp-id-body .role { color: var(--muted); font-size: 0.92rem; }
+    .cp-facts { list-style: none; margin-top: 18px; border-top: 1px solid var(--border); }
+    .cp-facts li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .cp-facts li:last-child { border-bottom: none; }
+    .cp-facts span:first-child { color: var(--muted); }
+    .cp-facts span:last-child { font-weight: 500; text-align: right; }
+
+    /* Section tabs */
+    .cp-tabs {
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 50;
+      background: rgba(246, 243, 238, 0.92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .cp-tabs ul { list-style: none; display: flex; gap: 4px; overflow-x: auto; padding: 10px 0; }
+    .cp-tabs a {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .cp-tabs a:hover { color: var(--text); }
+    .cp-tabs a.on { background: var(--surface); color: var(--tone); box-shadow: var(--shadow-sm); }
+
+    /* Sections */
+    .cp-section { padding: 88px 0; border-bottom: 1px solid var(--border); scroll-margin-top: calc(var(--nav-h) + 60px); }
+    .cp-section:last-of-type { border-bottom: none; }
+    .cp-row { display: grid; grid-template-columns: 260px 1fr; gap: 48px; }
+    .cp-row h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); margin-top: 12px; }
+    .cp-section .eyebrow { color: var(--tone); }
+
+    .cp-about p { font-size: 1.12rem; color: var(--text); max-width: 680px; }
+    .cp-about p + p { margin-top: 16px; color: var(--muted); font-size: 1rem; }
+    .cp-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+    .cp-highlight {
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .cp-highlight strong {
+      display: block;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .cp-highlight span { font-size: 0.9rem; color: var(--muted); }
+
+    /* Experience */
+    .cp-job {
+      padding: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+    .cp-job-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+    .cp-job h3 { font-size: 1.4rem; }
+    .cp-job .company { color: var(--tone); font-weight: 500; margin-top: 2px; }
+    .cp-date { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
+    .cp-list { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
+    .cp-list li { position: relative; padding-left: 22px; color: var(--muted); }
+    .cp-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 8px;
+      height: 1.5px;
+      background: var(--tone);
+    }
+
+    /* Projects */
+    .cp-projects { display: grid; gap: 18px; }
+    .cp-project {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 22px;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s;
+    }
+    .cp-project:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
+    .cp-num {
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--tone);
+    }
+    .cp-project-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .cp-project h3 { font-size: 1.35rem; }
+    .cp-type { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+    .cp-project p { margin-top: 12px; color: var(--muted); }
+    .cp-status {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #3c6a52;
+      background: #e1ede5;
+    }
+    .cp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .cp-tag {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Skills */
+    .cp-skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .cp-skill {
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .cp-skill h3 { font-size: 1.1rem; margin-bottom: 14px; }
+    .cp-skill .cp-tags { margin-top: 0; }
+    .cp-skill.wide { grid-column: 1 / -1; }
+
+    /* Education + training */
+    .cp-edu { display: grid; gap: 18px; }
+    .cp-edu-card {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 26px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .cp-edu-card h3 { font-size: 1.2rem; }
+    .cp-edu-card p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+
+    /* Contact */
+    .cp-contact {
+      padding: 56px;
+      border-radius: 24px;
+      background: var(--text);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .cp-contact::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -90px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 0 44px rgba(255, 255, 255, 0.03), 0 0 0 88px rgba(255, 255, 255, 0.02);
+    }
+    .cp-contact .eyebrow { color: #e6c98f; }
+    .cp-contact h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 14px 0 10px; }
+    .cp-contact h2 em { color: #e6c98f; }
+    .cp-contact > p { color: rgba(255, 255, 255, 0.65); max-width: 520px; }
+    .cp-links { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
+    .cp-link {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      transition: background 0.25s, border-color 0.25s, transform 0.3s var(--ease);
+    }
+    .cp-link:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.3); transform: translateY(-3px); }
+    .cp-link small { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+    .cp-link span { font-size: 0.95rem; word-break: break-all; }
+
+    @media (max-width: 1000px) {
+      .cp-intro { grid-template-columns: 1fr; gap: 40px; }
+      .cp-row { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 760px) {
+      .cp-highlights, .cp-skills, .cp-links { grid-template-columns: 1fr; }
+      .cp-project { grid-template-columns: 1fr; gap: 10px; padding: 24px; }
+      .cp-section { padding: 64px 0; }
+      .cp-contact { padding: 36px 24px; }
+    }
+  </style>
 </head>
 <body class="t-chandu">
 
@@ -37,42 +292,267 @@
     </div>
   </nav>
 
-  <!-- =================== Page header =================== -->
-  <header class="page-hero">
+  <!-- =================== Intro =================== -->
+  <header class="cp-hero">
     <div class="container">
       <a href="../index.html#students" class="back">&larr; All students</a>
-      <div class="page-banner"></div>
-      <div class="page-id">
-        <span class="avatar">C</span>
+
+      <div class="cp-intro">
         <div>
-          <h1>Chandu</h1>
-          <p>Student Developer <span class="chip">chandu</span></p>
+          <span class="eyebrow reveal">Portfolio &middot; Python Developer</span>
+          <h1 class="reveal d1">Hi, I'm Chandu.<br />I build with <em>Python &amp; data.</em></h1>
+          <p class="cp-lead reveal d2">
+            Python Developer with hands-on experience in scripting, SQL, automation,
+            debugging and application maintenance. I enjoy turning data and
+            backend logic into tools that just work.
+          </p>
+          <div class="cp-actions reveal d3">
+            <a href="#projects" class="btn btn-primary">See my projects <span class="arrow">&rarr;</span></a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          </div>
         </div>
+
+        <aside class="cp-id-card reveal d2">
+          <div class="cp-id-top"></div>
+          <div class="cp-id-body">
+            <span class="avatar">C</span>
+            <h2>Chandu Injumalla</h2>
+            <span class="role">Python Developer</span>
+            <ul class="cp-facts">
+              <li><span>Focus</span><span>Python &middot; SQL &middot; Automation</span></li>
+              <li><span>Experience</span><span>Maniere Software Technologies</span></li>
+              <li><span>Education</span><span>B.Tech CSE, 2025</span></li>
+              <li><span>Branch</span><span class="chip">chandu</span></li>
+            </ul>
+          </div>
+        </aside>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!--
-      Hi Chandu! This is YOUR page.
-      1. Create your branch:   git checkout -b chandu
-      2. Build your page here (About me, Skills, Projects, Contact ...)
-      3. Push:                  git push -u origin chandu
-      4. Open a Pull Request into main
-    -->
-    <div class="empty-state">
-      <h2>Coming soon</h2>
-      <p>Chandu is building this page. Check back later.</p>
+  <!-- =================== Section tabs =================== -->
+  <nav class="cp-tabs" aria-label="Portfolio sections">
+    <div class="container">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- About -->
+    <section id="about" class="cp-section">
+      <div class="cp-row">
+        <div>
+          <span class="eyebrow reveal">01 &middot; About</span>
+          <h2 class="reveal d1">About me</h2>
+        </div>
+        <div class="cp-about">
+          <p class="reveal">
+            I'm a Python Developer with a background in Computer Science. I work across
+            Python scripting, SQL, automation, debugging and application maintenance.
+          </p>
+          <p class="reveal d1">
+            I'm comfortable with object-oriented programming, data processing and Git-based
+            workflows, and I've built practical projects in backend systems, e-commerce and
+            performance analytics.
+          </p>
+          <div class="cp-highlights">
+            <div class="cp-highlight reveal"><strong>Backend</strong><span>Python OOP, REST API fundamentals, SQL</span></div>
+            <div class="cp-highlight reveal d1"><strong>Data</strong><span>Pandas, DuckDB, Streamlit, Power BI</span></div>
+            <div class="cp-highlight reveal d2"><strong>Workflow</strong><span>Git, GitHub, debugging, testing</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="cp-section">
+      <div class="cp-row">
+        <div>
+          <span class="eyebrow reveal">02 &middot; Experience</span>
+          <h2 class="reveal d1">Where I've worked</h2>
+        </div>
+        <article class="cp-job reveal">
+          <div class="cp-job-head">
+            <div>
+              <h3>Python Developer</h3>
+              <div class="company">Maniere Software Technologies</div>
+            </div>
+            <span class="cp-date">AUG 2025 &ndash; OCT 2026</span>
+          </div>
+          <ul class="cp-list">
+            <li>Used Python scripts and SQL queries for application data processing, record validation and routine development workflows.</li>
+            <li>Applied Python OOP concepts to support application features, maintenance and code updates.</li>
+            <li>Assisted with automation, debugging and functional testing; tracked code changes using Git and GitHub.</li>
+            <li>Reviewed data outputs, troubleshot script-level issues and gained exposure to Azure development concepts.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="cp-section">
+      <div class="cp-row">
+        <div>
+          <span class="eyebrow reveal">03 &middot; Projects</span>
+          <h2 class="reveal d1">Things I've built</h2>
+        </div>
+        <div class="cp-projects">
+          <article class="cp-project reveal">
+            <span class="cp-num">01</span>
+            <div>
+              <div class="cp-project-head">
+                <h3>Quick E Ticket</h3>
+                <span class="cp-status">In development</span>
+              </div>
+              <div class="cp-type">Bus Booking Platform</div>
+              <p>A backend-first bus ticketing platform covering booking, cancellation, reconciliation and multi-tenant administration workflows.</p>
+              <div class="cp-tags">
+                <span class="cp-tag">Python</span><span class="cp-tag">Backend</span><span class="cp-tag">SQL</span><span class="cp-tag">Multi-tenant</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cp-project reveal d1">
+            <span class="cp-num">02</span>
+            <div>
+              <div class="cp-project-head"><h3>Bablu Resin Arts</h3></div>
+              <div class="cp-type">E-commerce Website</div>
+              <p>A React and Firebase storefront with product browsing, customer authentication, Razorpay checkout and order management.</p>
+              <div class="cp-tags">
+                <span class="cp-tag">React</span><span class="cp-tag">Firebase</span><span class="cp-tag">Razorpay</span><span class="cp-tag">Auth</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cp-project reveal d2">
+            <span class="cp-num">03</span>
+            <div>
+              <div class="cp-project-head"><h3>Pandas vs DuckDB</h3></div>
+              <div class="cp-type">Benchmark Dashboard</div>
+              <p>A Python and Streamlit dashboard comparing Pandas and DuckDB aggregations on a 1-million-row CSV dataset, visualised with Plotly.</p>
+              <div class="cp-tags">
+                <span class="cp-tag">Python</span><span class="cp-tag">Pandas</span><span class="cp-tag">DuckDB</span><span class="cp-tag">Streamlit</span><span class="cp-tag">Plotly</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="cp-section">
+      <div class="cp-row">
+        <div>
+          <span class="eyebrow reveal">04 &middot; Skills</span>
+          <h2 class="reveal d1">My toolkit</h2>
+        </div>
+        <div class="cp-skills">
+          <div class="cp-skill reveal">
+            <h3>Programming</h3>
+            <div class="cp-tags"><span class="cp-tag">Python</span><span class="cp-tag">SQL</span><span class="cp-tag">Java</span></div>
+          </div>
+          <div class="cp-skill reveal d1">
+            <h3>Libraries</h3>
+            <div class="cp-tags"><span class="cp-tag">Pandas</span><span class="cp-tag">NumPy</span><span class="cp-tag">BeautifulSoup</span></div>
+          </div>
+          <div class="cp-skill wide reveal">
+            <h3>Development</h3>
+            <div class="cp-tags"><span class="cp-tag">Python OOP</span><span class="cp-tag">REST API fundamentals</span><span class="cp-tag">Debugging</span><span class="cp-tag">Functional testing</span></div>
+          </div>
+          <div class="cp-skill wide reveal">
+            <h3>Tools &amp; Databases</h3>
+            <div class="cp-tags"><span class="cp-tag">Git</span><span class="cp-tag">GitHub</span><span class="cp-tag">MySQL</span><span class="cp-tag">DuckDB</span><span class="cp-tag">Streamlit</span><span class="cp-tag">Power BI</span><span class="cp-tag">Excel</span></div>
+          </div>
+          <div class="cp-skill wide reveal">
+            <h3>Cloud</h3>
+            <div class="cp-tags"><span class="cp-tag">Microsoft Azure (exposure)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & training -->
+    <section id="education" class="cp-section">
+      <div class="cp-row">
+        <div>
+          <span class="eyebrow reveal">05 &middot; Education</span>
+          <h2 class="reveal d1">Education &amp; training</h2>
+        </div>
+        <div class="cp-edu">
+          <div class="cp-edu-card reveal">
+            <div>
+              <h3>Ideal Institute of Technology</h3>
+              <p>Bachelor of Technology in Computer Science and Engineering &middot; Kakinada, Andhra Pradesh</p>
+            </div>
+            <span class="cp-date">2021 &ndash; 2025</span>
+          </div>
+          <div class="cp-edu-card reveal d1">
+            <div>
+              <h3>Python Backend Development</h3>
+              <p>Independent practice in OOP, API fundamentals, debugging and SQL.</p>
+            </div>
+            <span class="cp-date">TRAINING</span>
+          </div>
+          <div class="cp-edu-card reveal d2">
+            <div>
+              <h3>Data Analytics &amp; Automation</h3>
+              <p>Project-based practice with Pandas, DuckDB, Streamlit and visualization.</p>
+            </div>
+            <span class="cp-date">TRAINING</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="cp-section">
+      <div class="cp-contact reveal">
+        <span class="eyebrow">06 &middot; Contact</span>
+        <h2>Let's build something <em>together.</em></h2>
+        <p>Open to conversations about Python, backend and data roles. The fastest way to reach me is email.</p>
+        <div class="cp-links">
+          <a class="cp-link" href="mailto:ichandu2003@gmail.com"><small>Email</small><span>ichandu2003@gmail.com</span></a>
+          <a class="cp-link" href="https://github.com/ChanduInjumalla" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/ChanduInjumalla</span></a>
+          <a class="cp-link" href="https://linkedin.com/in/chanduinjumalla" target="_blank" rel="noopener"><small>LinkedIn</small><span>linkedin.com/in/chanduinjumalla</span></a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
     <div class="container">
-      <span>&copy; <span id="year"></span> Students Portal</span>
+      <span>&copy; <span id="year"></span> Chandu Injumalla &middot; Students Portal</span>
       <a href="../index.html">Back to home</a>
     </div>
   </footer>
 
   <script src="../js/main.js"></script>
+
+  <!-- ===== Chandu's own script: highlight the active section tab ===== -->
+  <script>
+    (() => {
+      const links = document.querySelectorAll(".cp-tabs a");
+      const sections = [...links].map((a) => document.querySelector(a.getAttribute("href")));
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + entry.target.id));
+          });
+        },
+        { rootMargin: "-45% 0px -50% 0px" }
+      );
+      sections.forEach((s) => s && io.observe(s));
+    })();
+  </script>
 </body>
 </html>
