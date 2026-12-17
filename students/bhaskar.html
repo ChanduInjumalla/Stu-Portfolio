@@ -1,14 +1,607 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bhaskar | Students Portal</title>
+  <title>Bhaskar Chauhan | Students Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* Page-scoped portfolio styles for Bhaskar Chauhan (uses shared design tokens) */
+    .t-bhaskar .eyebrow {
+      color: var(--tone);
+    }
+
+    .t-bhaskar .btn-tone {
+      background: var(--tone);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .t-bhaskar .btn-tone:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Banner refinement */
+    .portfolio-banner {
+      position: relative;
+      z-index: 1;
+      height: 210px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 85% 25%, rgba(60, 106, 82, 0.16), transparent 48%),
+        radial-gradient(rgba(28, 31, 35, 0.08) 1px, transparent 1px) 0 0 / 18px 18px,
+        var(--tone-soft);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 20px 26px;
+    }
+
+    .banner-badge {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.76rem;
+      color: var(--tone);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(60, 106, 82, 0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .profile-header-row {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-id {
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-id .role-line {
+      margin-top: 6px;
+      font-size: 1rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.25s var(--ease), box-shadow 0.2s;
+    }
+
+    .pill-link:hover {
+      border-color: var(--tone);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-link svg {
+      width: 15px;
+      height: 15px;
+      color: var(--tone);
+      flex-shrink: 0;
+    }
+
+    /* Quick section jump bar */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .quick-nav a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+
+    .quick-nav a:hover {
+      color: var(--tone);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    /* Portfolio sections */
+    .p-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .p-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .p-section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin-top: 10px;
+    }
+
+    .p-section-head p {
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* About & highlights */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card p {
+      color: var(--text);
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+
+    .summary-meta {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .summary-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transition: transform 0.3s var(--ease), border-color 0.25s;
+    }
+
+    .metric-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--tone);
+    }
+
+    .metric-box strong {
+      display: block;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 500;
+      color: var(--tone);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .metric-box span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.25s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: var(--border-strong);
+    }
+
+    .skill-card.featured {
+      border-color: rgba(60, 106, 82, 0.35);
+      background: linear-gradient(180deg, rgba(225, 237, 229, 0.35), var(--surface) 52%);
+    }
+
+    .skill-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.74rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .tag.accent {
+      background: var(--tone-soft);
+      border-color: transparent;
+      color: var(--tone);
+      font-weight: 500;
+    }
+
+    /* Experience timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .exp-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exp-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 26px;
+      bottom: 26px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--tone);
+    }
+
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .exp-head h3 {
+      font-size: 1.35rem;
+    }
+
+    .exp-company {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .exp-period {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.76rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--tone-soft);
+      color: var(--tone);
+      white-space: nowrap;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .exp-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--tone);
+      opacity: 0.75;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-strong);
+    }
+
+    .project-card.wide {
+      grid-column: span 2;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .project-num {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.76rem;
+      color: var(--tone);
+      letter-spacing: 0.08em;
+    }
+
+    .project-type {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    .project-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .project-card .skill-tags {
+      margin-bottom: 18px;
+    }
+
+    .project-card .exp-list {
+      margin-top: auto;
+    }
+
+    /* Education & Certifications */
+    .edu-cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .info-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 8px;
+    }
+
+    .info-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .cert-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .cert-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .cert-item strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .cert-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Contact CTA */
+    .contact-banner {
+      margin: 24px 0 80px;
+      padding: 48px;
+      border-radius: 24px;
+      background: var(--tone);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-banner::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 240px;
+      height: 240px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .contact-banner h2 {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+    }
+
+    .contact-banner p {
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 8px;
+      max-width: 480px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-banner .btn-light {
+      background: #fff;
+      color: var(--text);
+    }
+
+    .contact-banner .btn-light:hover {
+      transform: translateY(-2px);
+    }
+
+    .contact-banner .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-banner .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    @media (max-width: 1000px) {
+
+      .about-grid,
+      .edu-cert-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.wide {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .exp-card,
+      .project-card,
+      .summary-card,
+      .info-card {
+        padding: 22px;
+      }
+
+      .contact-banner {
+        padding: 34px 24px;
+      }
+    }
+  </style>
 </head>
+
 <body class="t-bhaskar">
 
   <!-- =================== Navbar (shared — do not change) =================== -->
@@ -23,14 +616,20 @@
         <li class="dropdown">
           <button type="button" class="dropdown-toggle active" aria-expanded="false">
             Students
-            <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5l3 3 3-3"/></svg>
+            <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M2 3.5l3 3 3-3" />
+            </svg>
           </button>
           <ul class="dropdown-menu">
             <li class="menu-label">The team</li>
-            <li><a href="vijay.html" class="t-vijay"><span class="avatar">V</span><span><span class="name">Vijay</span><span class="sub">branch: vijay</span></span></a></li>
-            <li><a href="swapnakala.html" class="t-swapnakala"><span class="avatar">S</span><span><span class="name">Swapnakala</span><span class="sub">branch: swapnakala</span></span></a></li>
-            <li><a href="bhaskar.html" class="t-bhaskar"><span class="avatar">B</span><span><span class="name">Bhaskar</span><span class="sub">branch: bhaskar</span></span></a></li>
-            <li><a href="chandu.html" class="t-chandu"><span class="avatar">C</span><span><span class="name">Chandu</span><span class="sub">branch: chandu</span></span></a></li>
+            <li><a href="vijay.html" class="t-vijay"><span class="avatar">V</span><span><span
+                    class="name">Vijay</span><span class="sub">branch: vijay</span></span></a></li>
+            <li><a href="swapnakala.html" class="t-swapnakala"><span class="avatar">S</span><span><span
+                    class="name">Swapnakala</span><span class="sub">branch: swapnakala</span></span></a></li>
+            <li><a href="bhaskar.html" class="t-bhaskar"><span class="avatar">B</span><span><span
+                    class="name">Bhaskar</span><span class="sub">branch: bhaskar</span></span></a></li>
+            <li><a href="chandu.html" class="t-chandu"><span class="avatar">C</span><span><span
+                    class="name">Chandu</span><span class="sub">branch: chandu</span></span></a></li>
           </ul>
         </li>
       </ul>
@@ -41,38 +640,476 @@
   <header class="page-hero">
     <div class="container">
       <a href="../index.html#students" class="back">&larr; All students</a>
-      <div class="page-banner"></div>
-      <div class="page-id">
-        <span class="avatar">B</span>
-        <div>
-          <h1>Bhaskar</h1>
-          <p>Student Developer <span class="chip">bhaskar</span></p>
+      <div class="portfolio-banner">
+        <span class="banner-badge">Python Full Stack &middot; Django &middot; React.js &middot; Microservices</span>
+      </div>
+
+      <div class="profile-header-row">
+        <div class="page-id">
+          <span class="avatar">B</span>
+          <div>
+            <h1>Bhaskar Chauhan</h1>
+            <p class="role-line">
+              Python Full Stack Developer &middot; Django, React.js, REST APIs, PostgreSQL, Docker
+              <span class="chip">bhaskar</span>
+            </p>
+
+            <div class="profile-links">
+              <a href="mailto:chauhanbhaskar51@gmail.com" class="pill-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+                Email
+              </a>
+              <a href="tel:+917620264927" class="pill-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                +91 7620264927
+              </a>
+              <a href="https://www.linkedin.com/in/bhaskar-chauhan-242498259" target="_blank" rel="noopener"
+                class="pill-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                LinkedIn
+              </a>
+              <a href="https://github.com/BhaskarChauhan" target="_blank" rel="noopener" class="pill-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
         </div>
       </div>
+
+      <nav class="quick-nav" aria-label="Portfolio sections">
+        <a href="#about">Summary</a>
+        <a href="#skills">Technical Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education &amp; Training</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
   </header>
 
   <main class="container">
-    <!--
-      Hi Bhaskar! This is YOUR page.
-      1. Create your branch:   git checkout -b bhaskar
-      2. Build your page here (About me, Skills, Projects, Contact ...)
-      3. Push:                  git push -u origin bhaskar
-      4. Open a Pull Request into main
-    -->
-    <div class="empty-state">
-      <h2>Coming soon</h2>
-      <p>Bhaskar is building this page. Check back later.</p>
-    </div>
+    <!-- =================== Professional Summary =================== -->
+    <section id="about" class="p-section">
+      <div class="p-section-head">
+        <div>
+          <span class="eyebrow reveal">Overview</span>
+          <h2 class="reveal d1">Professional Summary</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="summary-card reveal">
+          <p>
+            Full Stack Developer with 3+ years of experience building enterprise web applications, backend services,
+            REST APIs, and responsive user interfaces. Brings professional experience with Java, Spring Boot, React.js,
+            microservices, Kafka, PostgreSQL, Redis, and Docker, along with hands-on project experience using Python and
+            Django. Experienced in designing modular backend services, implementing authentication and role-based access
+            control, integrating databases, and collaborating in Agile teams.
+          </p>
+          <div class="summary-meta">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Pune, Maharashtra
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+              </svg>
+              Audilytics Solutions Pvt. Ltd.
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+              May 2023 &ndash; Present
+            </span>
+          </div>
+        </div>
+
+        <div class="metrics-grid reveal d1">
+          <div class="metric-box">
+            <strong>3+</strong>
+            <span>Years Full Stack Experience</span>
+          </div>
+          <div class="metric-box">
+            <strong>9+</strong>
+            <span>Production Microservices</span>
+          </div>
+          <div class="metric-box">
+            <strong>50+</strong>
+            <span>RESTful APIs Delivered</span>
+          </div>
+          <div class="metric-box">
+            <strong>8.81</strong>
+            <span>B.Sc. CS CGPA (/ 10)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== Technical Skills =================== -->
+    <section id="skills" class="p-section">
+      <div class="p-section-head">
+        <div>
+          <span class="eyebrow reveal">Capabilities</span>
+          <h2 class="reveal d1">Technical Skills</h2>
+        </div>
+        <p class="reveal d2">Full-stack toolkit spanning Python &amp; Django, Java &amp; Spring Boot, React.js,
+          event-driven messaging, and Dockerized deployments.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card featured reveal">
+          <h3>Python Backend</h3>
+          <div class="skill-tags">
+            <span class="tag accent">Python (project experience)</span>
+            <span class="tag accent">Django (project experience)</span>
+            <span class="tag">REST API Concepts</span>
+            <span class="tag">Backend App Development</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal d1">
+          <h3>Programming</h3>
+          <div class="skill-tags">
+            <span class="tag accent">Python</span>
+            <span class="tag">Java 8 / 11 / 17</span>
+            <span class="tag">JavaScript (ES6+)</span>
+            <span class="tag">TypeScript (basic)</span>
+            <span class="tag">SQL</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">XML</span>
+            <span class="tag">JSON</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal d2">
+          <h3>Frontend</h3>
+          <div class="skill-tags">
+            <span class="tag accent">React.js</span>
+            <span class="tag">Hooks</span>
+            <span class="tag">Redux</span>
+            <span class="tag">React Router</span>
+            <span class="tag">HOC</span>
+            <span class="tag">React Native</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3>Backend &amp; APIs</h3>
+          <div class="skill-tags">
+            <span class="tag">Spring Boot 3.x</span>
+            <span class="tag">Spring MVC</span>
+            <span class="tag">Spring Security</span>
+            <span class="tag">Spring Data JPA</span>
+            <span class="tag">Hibernate 5.x</span>
+            <span class="tag accent">RESTful APIs</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal d1">
+          <h3>Architecture &amp; Messaging</h3>
+          <div class="skill-tags">
+            <span class="tag">Microservices</span>
+            <span class="tag">API Gateway</span>
+            <span class="tag">Eureka Discovery</span>
+            <span class="tag">Event-Driven Architecture</span>
+            <span class="tag accent">Apache Kafka</span>
+            <span class="tag">WebSocket</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal d2">
+          <h3>Databases &amp; Caching</h3>
+          <div class="skill-tags">
+            <span class="tag accent">PostgreSQL</span>
+            <span class="tag">MySQL 8</span>
+            <span class="tag accent">Redis</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3>Security</h3>
+          <div class="skill-tags">
+            <span class="tag accent">JWT Authentication</span>
+            <span class="tag">Keycloak</span>
+            <span class="tag">OAuth 2.0</span>
+            <span class="tag">Role-Based Access Control (RBAC)</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal d1">
+          <h3>DevOps &amp; Tools</h3>
+          <div class="skill-tags">
+            <span class="tag accent">Docker</span>
+            <span class="tag">Docker Compose</span>
+            <span class="tag">Maven</span>
+            <span class="tag">Gradle</span>
+            <span class="tag">Git</span>
+            <span class="tag">Postman</span>
+            <span class="tag">Swagger / OpenAPI</span>
+            <span class="tag">IntelliJ IDEA</span>
+            <span class="tag">Linux</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal d2">
+          <h3>Engineering Practices</h3>
+          <div class="skill-tags">
+            <span class="tag">OOP</span>
+            <span class="tag">SOLID Principles</span>
+            <span class="tag">MVC</span>
+            <span class="tag">Factory &amp; Singleton Patterns</span>
+            <span class="tag">Agile / Scrum</span>
+            <span class="tag">SDLC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== Professional Experience =================== -->
+    <section id="experience" class="p-section">
+      <div class="p-section-head">
+        <div>
+          <span class="eyebrow reveal">Career</span>
+          <h2 class="reveal d1">Professional Experience</h2>
+        </div>
+        <p class="reveal d2">Building multi-tenant enterprise platforms, APIs, real-time messaging, and mobile apps at
+          Audilytics Solutions.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="exp-card reveal">
+          <div class="exp-head">
+            <div>
+              <h3>Full Stack Developer</h3>
+              <p class="exp-company">Audilytics Solutions Pvt. Ltd., Mumbai</p>
+            </div>
+            <span class="exp-period">Sep 2023 &ndash; Dec 2026</span>
+          </div>
+          <ul class="exp-list">
+            <li>Architected and delivered a production microservices platform comprising 9+ independent services,
+              including User, Workflow, Area, Audit, Report, Message, Discovery Server, API Gateway, and Auth Service.
+            </li>
+            <li>Implemented multi-tenant architecture with tenant-aware request handling and isolated tenant data; led
+              migration from MySQL to PostgreSQL with Hibernate/JPA and data-model changes.</li>
+            <li>Engineered real-time notifications and in-app chat using Apache Kafka for event-driven messaging and
+              WebSocket for near-real-time delivery.</li>
+            <li>Implemented multi-role access control for Super Admin, Admin, Auditor, and Auditee using Spring Security
+              and JWT across API endpoints and UI views.</li>
+            <li>Developed and optimized 50+ RESTful backend APIs using Spring Boot and Hibernate/JPA, integrating them
+              with a React.js frontend.</li>
+            <li>Built interactive analytics dashboards using Google Charts to present audit completion, compliance
+              metrics, and trends.</li>
+            <li>Developed and published an Android audit-management application using React Native, integrating secure
+              JWT authentication and backend APIs.</li>
+            <li>Containerized microservices using Docker and created Docker Compose configurations to streamline
+              development and deployment workflows.</li>
+            <li>Collaborated in Agile/Scrum ceremonies, sprint planning, code reviews, and retrospectives.</li>
+          </ul>
+        </article>
+
+        <article class="exp-card reveal d1">
+          <div class="exp-head">
+            <div>
+              <h3>Full Stack Developer Intern</h3>
+              <p class="exp-company">Audilytics Solutions Pvt. Ltd., Mumbai</p>
+            </div>
+            <span class="exp-period">May 2023 &ndash; Aug 2023</span>
+          </div>
+          <ul class="exp-list">
+            <li>Developed a proof-of-concept Audit Management System using Java, Spring Boot, React.js, and
+              microservices architecture; the solution later evolved into the production platform.</li>
+            <li>Built a bulk data-upload feature supporting CSV and Excel ingestion to accelerate onboarding workflows.
+            </li>
+            <li>Worked with Java 8 features including streams and lambdas, Spring MVC, Hibernate, and software design
+              patterns in a professional team environment.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================== Projects =================== -->
+    <section id="projects" class="p-section">
+      <div class="p-section-head">
+        <div>
+          <span class="eyebrow reveal">Selected Work</span>
+          <h2 class="reveal d1">Projects</h2>
+        </div>
+        <p class="reveal d2">Production systems, cross-platform mobile apps, data pipelines, and Python/Django project
+          work.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card wide reveal">
+          <div class="project-top">
+            <span class="project-num">PROJECT 01</span>
+            <span class="project-type">Enterprise Microservices Platform</span>
+          </div>
+          <h3>Audit Management System (AMS)</h3>
+          <div class="skill-tags">
+            <span class="tag accent">Java 17</span>
+            <span class="tag accent">Spring Boot 3.x</span>
+            <span class="tag accent">React.js</span>
+            <span class="tag">Kafka</span>
+            <span class="tag">WebSocket</span>
+            <span class="tag accent">PostgreSQL</span>
+            <span class="tag">Redis</span>
+            <span class="tag accent">Docker</span>
+            <span class="tag">JWT</span>
+          </div>
+          <ul class="exp-list">
+            <li>Designed the system architecture from scratch, including microservices decomposition, API Gateway
+              routing, and Eureka service discovery.</li>
+            <li>Implemented an event-driven notification pipeline using Kafka topics and WebSocket delivery.</li>
+            <li>Built secure in-app messaging and chat using Kafka and WebSocket.</li>
+            <li>Integrated Redis caching for frequently accessed audit data to reduce database round-trips.</li>
+            <li>Re-architected the platform as multi-tenant and migrated the database from MySQL to PostgreSQL.</li>
+            <li>Created role-based dashboards with Google Charts for audit completion, compliance metrics, and trend
+              analysis.</li>
+            <li>Deployed services using Docker Compose on Linux and documented APIs with Swagger/OpenAPI.</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <span class="project-num">PROJECT 02</span>
+            <span class="project-type">Python Backend</span>
+          </div>
+          <h3>Python &amp; Django &ndash; Hands-on Project Experience</h3>
+          <div class="skill-tags">
+            <span class="tag accent">Python</span>
+            <span class="tag accent">Django</span>
+            <span class="tag">REST APIs</span>
+          </div>
+          <ul class="exp-list">
+            <li>Hands-on project experience developing web applications with Python and the Django framework.</li>
+            <li>Applied Python and Django concepts in project-based backend application development and API integration.
+            </li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal d1">
+          <div class="project-top">
+            <span class="project-num">PROJECT 03</span>
+            <span class="project-type">Mobile Application</span>
+          </div>
+          <h3>AMS Mobile App</h3>
+          <div class="skill-tags">
+            <span class="tag accent">React Native</span>
+            <span class="tag">REST API</span>
+            <span class="tag">JWT</span>
+          </div>
+          <ul class="exp-list">
+            <li>Developed a cross-platform Android application enabling auditors to create, assign, and track audits.
+            </li>
+            <li>Integrated JWT-based authentication and REST API communication with the backend microservices platform.
+            </li>
+          </ul>
+        </article>
+
+        <article class="project-card wide reveal">
+          <div class="project-top">
+            <span class="project-num">PROJECT 04</span>
+            <span class="project-type">Data Ingestion Service</span>
+          </div>
+          <h3>Bulk Data Upload Service</h3>
+          <div class="skill-tags">
+            <span class="tag accent">Spring Boot</span>
+            <span class="tag">Apache POI</span>
+            <span class="tag accent">PostgreSQL</span>
+          </div>
+          <ul class="exp-list">
+            <li>Built a reusable service for CSV/Excel ingestion with validation, error reporting, and transactional
+              persistence.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================== Education & Certifications =================== -->
+    <section id="education" class="p-section">
+      <div class="p-section-head">
+        <div>
+          <span class="eyebrow reveal">Credentials</span>
+          <h2 class="reveal d1">Education &amp; Certifications</h2>
+        </div>
+      </div>
+
+      <div class="edu-cert-grid">
+        <div class="info-card reveal">
+          <span class="project-num">EDUCATION</span>
+          <h3 style="margin-top: 10px;">Bachelor of Computer Science (B.Sc. CS)</h3>
+          <p class="info-sub">Maharashtra Institute of Technology &ndash; World Peace University, Pune</p>
+          <div class="skill-tags">
+            <span class="tag">Jul 2017 &ndash; Oct 2020</span>
+            <span class="tag accent">CGPA: 8.81 / 10</span>
+          </div>
+        </div>
+
+        <div class="info-card reveal d1">
+          <span class="project-num">CERTIFICATIONS &amp; TRAINING</span>
+          <h3 style="margin-top: 10px; margin-bottom: 14px;">Continuous Learning</h3>
+          <ul class="cert-list">
+            <li class="cert-item">
+              <strong>Agile Methodology &amp; Scrum Practices</strong>
+              <span>In-house training, Audilytics Solutions (2023)</span>
+            </li>
+            <li class="cert-item">
+              <strong>Apache Kafka Fundamentals</strong>
+              <span>Self-directed professional development (Confluent resources)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== Contact =================== -->
+    <section id="contact" class="pt-0">
+      <div class="contact-banner reveal">
+        <div>
+          <h2>Let&rsquo;s build together.</h2>
+          <p>Based in Pune, Maharashtra &middot; Open to Python Full Stack Developer (Django &amp; React.js)
+            opportunities.</p>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:chauhanbhaskar51@gmail.com" class="btn btn-light">chauhanbhaskar51@gmail.com &rarr;</a>
+          <a href="https://github.com/BhaskarChauhan" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+          <a href="https://www.linkedin.com/in/bhaskar-chauhan-242498259" target="_blank" rel="noopener"
+            class="btn btn-outline">LinkedIn</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container">
-      <span>&copy; <span id="year"></span> Students Portal</span>
+      <span>&copy; <span id="year"></span> Bhaskar Chauhan &middot; Students Portal</span>
       <a href="../index.html">Back to home</a>
     </div>
   </footer>
 
   <script src="../js/main.js"></script>
 </body>
+
 </html>
