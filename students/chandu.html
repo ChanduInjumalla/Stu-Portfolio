@@ -7,7 +7,7 @@
   <meta name="description" content="Chandu Injumalla: Python Developer working with Python, SQL, automation and data tools." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
 
   <!-- =========================================================
@@ -16,6 +16,16 @@
        ========================================================= -->
   <style>
     .t-chandu { --tone: #8f6418; --tone-soft: #f4e9d4; --tone-deep: #5e420f; }
+
+
+    /* ---------- Straight, modern type for this page ---------- */
+    .cp-hero h1, main h2, main h3, .cp-job-main .role {
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
+      letter-spacing: -0.03em;
+    }
+    main h2, .cp-contact h2 { font-weight: 700; }
+    main h3 { font-weight: 600; }
+    .cp-hero em, main em { font-style: normal; }
 
     /* ---------- Hero ---------- */
     .cp-hero {
@@ -89,12 +99,12 @@
 
     .cp-name {
       font-size: clamp(3.2rem, 7.6vw, 6.4rem);
-      font-weight: 400;
+      font-weight: 800;
       line-height: 0.98;
       letter-spacing: -0.035em;
       margin: 28px 0 26px;
     }
-    .cp-name em { display: block; color: var(--tone); font-weight: 300; }
+    .cp-name em { display: block; color: var(--tone); font-weight: 800; }
 
     .cp-tagline {
       max-width: 520px;
@@ -178,7 +188,7 @@
     .c { color: #8f6418; }
     .s { color: #3c6a52; }
     .f { color: #a14f36; }
-    .cm { color: #a39d92; font-style: italic; }
+    .cm { color: #a39d92; }
     .cp-caret {
       display: inline-block;
       width: 8px;
@@ -212,8 +222,7 @@
       place-items: center;
       background: var(--tone-soft);
       color: var(--tone);
-      font-family: "Fraunces", Georgia, serif;
-      font-style: italic;
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
     }
     .cp-float.one { left: -40px; bottom: -26px; }
     .cp-float.two { right: -22px; top: -22px; animation-delay: -3s; }
@@ -236,9 +245,9 @@
     .cp-stat + .cp-stat { border-left: 1px solid var(--border); }
     .cp-stat strong {
       display: block;
-      font-family: "Fraunces", Georgia, serif;
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
       font-size: 2.4rem;
-      font-weight: 400;
+      font-weight: 700;
       line-height: 1;
       letter-spacing: -0.02em;
     }
@@ -265,13 +274,13 @@
       align-items: center;
       gap: 34px;
       padding-right: 34px;
-      font-family: "Fraunces", Georgia, serif;
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
       font-size: 1.7rem;
-      font-weight: 300;
+      font-weight: 500;
       white-space: nowrap;
       color: var(--text);
     }
-    .cp-marquee span:nth-child(even) { font-style: italic; color: var(--tone); }
+    .cp-marquee span:nth-child(even) { color: var(--tone); }
     .cp-marquee span::after { content: "✦"; font-size: 0.8rem; color: var(--border-strong); font-style: normal; }
     @keyframes cp-scroll { to { transform: translateX(-50%); } }
 
@@ -287,21 +296,21 @@
       gap: 24px;
       margin-bottom: 56px;
     }
-    .cp-head h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: 400; margin-top: 14px; }
+    .cp-head h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: 700; margin-top: 14px; }
     .cp-head h2 em { color: var(--tone); }
     .cp-head p { max-width: 380px; color: var(--muted); }
 
     /* About */
     .cp-about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; }
     .cp-statement {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
-      font-weight: 300;
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      font-weight: 400;
       line-height: 1.35;
       letter-spacing: -0.015em;
       color: var(--muted);
     }
-    .cp-statement b { font-weight: 400; color: var(--text); }
+    .cp-statement b { font-weight: 600; color: var(--text); }
     .cp-statement em { color: var(--tone); }
     .cp-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
     .cp-pillar {
@@ -362,9 +371,8 @@
       border-radius: 14px;
       background: var(--surface);
       box-shadow: var(--shadow);
-      font-family: "Fraunces", Georgia, serif;
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
       font-size: 1.5rem;
-      font-style: italic;
       color: var(--tone);
     }
     .cp-job-side h3 { font-size: 1.25rem; margin-top: 22px; }
@@ -379,7 +387,7 @@
       color: var(--tone-deep);
     }
     .cp-job-main { padding: 34px 38px; }
-    .cp-job-main .role { font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; }
+    .cp-job-main .role { font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 1.6rem; }
     .cp-job-list { list-style: none; margin-top: 22px; display: grid; gap: 16px; }
     .cp-job-list li {
       display: grid;
@@ -448,7 +456,7 @@
     .cp-ticket-brand { display: flex; justify-content: space-between; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
     .cp-ticket-brand b { color: #1f3a5f; }
     .cp-route { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
-    .cp-route strong { font-family: "Fraunces", Georgia, serif; font-size: 1.5rem; font-weight: 500; }
+    .cp-route strong { font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 1.5rem; font-weight: 500; }
     .cp-route .line { flex: 1; height: 0; border-top: 2px dashed #b9c6d6; position: relative; }
     .cp-route .line::after {
       content: "";
@@ -501,7 +509,7 @@
     .cp-store-bar span { margin-left: 8px; flex: 1; height: 18px; border-radius: 6px; background: var(--bg); }
     .cp-store-body { padding: 16px; }
     .cp-store-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .cp-store-head b { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; color: #a14f36; }
+    .cp-store-head b { font-family: "Plus Jakarta Sans", Inter, sans-serif; font-weight: 500; color: #a14f36; }
     .cp-cart { font-size: 0.7rem; padding: 4px 10px; border-radius: 999px; background: #f6e4dc; color: #a14f36; font-weight: 600; }
     .cp-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .cp-item { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
@@ -556,7 +564,7 @@
 
     .cp-project-body { padding: 44px 44px 40px; display: flex; flex-direction: column; }
     .cp-project-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .cp-project-num { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.1rem; color: var(--tone); }
+    .cp-project-num { font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 1.1rem; color: var(--tone); }
     .cp-badge {
       font-size: 0.68rem;
       font-weight: 600;
@@ -567,7 +575,7 @@
       color: #3c6a52;
       background: #e1ede5;
     }
-    .cp-project h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); font-weight: 400; margin-top: 18px; }
+    .cp-project h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); font-weight: 700; margin-top: 18px; }
     .cp-project .type { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
     .cp-project p { color: var(--muted); margin-top: 18px; }
     .cp-project .cp-tags { margin-top: auto; padding-top: 26px; }
@@ -595,9 +603,9 @@
     }
     .cp-skill.feature .cp-tag { background: var(--surface); border-color: transparent; }
     .cp-big-skill {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 2.6rem;
-      font-weight: 300;
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
       line-height: 1.1;
       letter-spacing: -0.02em;
       margin-bottom: 18px;
@@ -617,7 +625,7 @@
     .cp-tl-date { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.78rem; color: var(--muted); padding-top: 6px; }
     .cp-tl-dot { width: 12px; height: 12px; margin-top: 9px; border-radius: 50%; border: 2px solid var(--tone); background: var(--bg); }
     .cp-tl-item:first-child .cp-tl-dot { background: var(--tone); }
-    .cp-tl-item h3 { font-size: 1.35rem; font-weight: 400; }
+    .cp-tl-item h3 { font-size: 1.3rem; font-weight: 600; }
     .cp-tl-item p { color: var(--muted); margin-top: 4px; }
 
     /* Contact */
@@ -643,7 +651,7 @@
     .cp-contact .eyebrow { color: #e6c98f; justify-content: center; }
     .cp-contact h2 {
       font-size: clamp(2.6rem, 6vw, 4.6rem);
-      font-weight: 300;
+      font-weight: 800;
       letter-spacing: -0.03em;
       margin: 18px 0 14px;
     }
