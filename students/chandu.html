@@ -3,264 +3,757 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chandu Injumalla | Students Portal</title>
+  <title>Chandu Injumalla | Python Developer</title>
   <meta name="description" content="Chandu Injumalla: Python Developer working with Python, SQL, automation and data tools." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
 
-  <!-- ===== Chandu's own styles (scoped with the cp- prefix) ===== -->
+  <!-- =========================================================
+       Chandu's own styles: everything is prefixed with cp-
+       so nothing leaks into the shared site styles.
+       ========================================================= -->
   <style>
-    .cp-hero { padding: 64px 0 0; }
+    .t-chandu { --tone: #8f6418; --tone-soft: #f4e9d4; --tone-deep: #5e420f; }
 
-    .cp-intro {
+    /* ---------- Hero ---------- */
+    .cp-hero {
+      position: relative;
+      padding: 40px 0 72px;
+      overflow: hidden;
+    }
+    .cp-hero::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto auto;
+      width: 720px;
+      height: 720px;
+      background: radial-gradient(closest-side, rgba(143, 100, 24, 0.13), transparent 70%);
+      pointer-events: none;
+    }
+    .cp-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(28, 31, 35, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-mask-image: radial-gradient(ellipse at 75% 45%, #000 5%, transparent 60%);
+      mask-image: radial-gradient(ellipse at 75% 45%, #000 5%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cp-hero-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 56px;
-      align-items: end;
-      padding-bottom: 56px;
-      border-bottom: 1px solid var(--border);
+      grid-template-columns: 1.15fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-top: 36px;
     }
-    .cp-intro h1 {
-      font-size: clamp(2.6rem, 5.4vw, 4.4rem);
-      margin: 20px 0 18px;
+
+    .cp-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.82rem;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
     }
-    .cp-intro h1 em { color: var(--tone); }
-    .cp-lead { max-width: 560px; font-size: 1.1rem; color: var(--muted); }
+    .cp-status b { color: var(--text); font-weight: 500; }
+    .cp-pulse {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3c6a52;
+    }
+    .cp-pulse::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid #3c6a52;
+      opacity: 0;
+      animation: cp-pulse 2.4s ease-out infinite;
+    }
+    @keyframes cp-pulse {
+      0% { transform: scale(0.6); opacity: 0.7; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
 
-    .cp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .cp-name {
+      font-size: clamp(3.2rem, 7.6vw, 6.4rem);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      margin: 28px 0 26px;
+    }
+    .cp-name em { display: block; color: var(--tone); font-weight: 300; }
 
-    .cp-id-card {
+    .cp-tagline {
+      max-width: 520px;
+      font-size: 1.14rem;
+      color: var(--muted);
+    }
+    .cp-tagline strong { color: var(--text); font-weight: 500; }
+
+    .cp-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; }
+
+    .cp-socials { display: flex; gap: 8px; margin-left: 6px; }
+    .cp-icon-btn {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.3s var(--ease);
+    }
+    .cp-icon-btn:hover { background: var(--text); color: #fff; border-color: var(--text); transform: translateY(-2px); }
+    .cp-icon-btn svg { width: 18px; height: 18px; }
+
+    /* Code window */
+    .cp-code {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-lg);
       overflow: hidden;
+      transform: perspective(1400px) rotateY(-6deg) rotateX(2deg);
+      transition: transform 0.8s var(--ease);
     }
-    .cp-id-top {
-      height: 92px;
-      background:
-        radial-gradient(rgba(28, 31, 35, 0.08) 1px, transparent 1px) 0 0 / 16px 16px,
-        var(--tone-soft);
-    }
-    .cp-id-body { padding: 0 26px 24px; }
-    .cp-id-body .avatar {
-      width: 84px;
-      height: 84px;
-      margin-top: -42px;
-      font-size: 2rem;
-      background: var(--surface);
-      border: 4px solid var(--surface);
-      box-shadow: var(--shadow);
-    }
-    .cp-id-body h2 { font-size: 1.35rem; margin-top: 14px; }
-    .cp-id-body .role { color: var(--muted); font-size: 0.92rem; }
-    .cp-facts { list-style: none; margin-top: 18px; border-top: 1px solid var(--border); }
-    .cp-facts li {
+    .cp-code:hover { transform: perspective(1400px) rotateY(0) rotateX(0); }
+    .cp-code-bar {
       display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 0;
-      font-size: 0.88rem;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 18px;
+      background: #fbf9f5;
       border-bottom: 1px solid var(--border);
     }
-    .cp-facts li:last-child { border-bottom: none; }
-    .cp-facts span:first-child { color: var(--muted); }
-    .cp-facts span:last-child { font-weight: 500; text-align: right; }
-
-    /* Section tabs */
-    .cp-tabs {
-      position: sticky;
-      top: var(--nav-h);
-      z-index: 50;
-      background: rgba(246, 243, 238, 0.92);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .cp-tabs ul { list-style: none; display: flex; gap: 4px; overflow-x: auto; padding: 10px 0; }
-    .cp-tabs a {
-      display: inline-block;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
+    .cp-code-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
+    .cp-code-bar span {
+      margin-left: 10px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.78rem;
       color: var(--muted);
-      white-space: nowrap;
-      transition: background 0.2s, color 0.2s;
     }
-    .cp-tabs a:hover { color: var(--text); }
-    .cp-tabs a.on { background: var(--surface); color: var(--tone); box-shadow: var(--shadow-sm); }
+    .cp-code-bar .cp-lang {
+      margin-left: auto;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--tone-soft);
+      color: var(--tone);
+    }
+    .cp-code pre {
+      margin: 0;
+      padding: 22px 24px 26px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.86rem;
+      line-height: 1.85;
+      color: var(--text);
+      overflow-x: auto;
+      counter-reset: line;
+    }
+    .cp-code pre .ln { display: block; padding-left: 38px; position: relative; }
+    .cp-code pre .ln::before {
+      counter-increment: line;
+      content: counter(line);
+      position: absolute;
+      left: 0;
+      width: 20px;
+      text-align: right;
+      color: #c8c1b4;
+    }
+    .k { color: #1f3a5f; font-weight: 500; }
+    .c { color: #8f6418; }
+    .s { color: #3c6a52; }
+    .f { color: #a14f36; }
+    .cm { color: #a39d92; font-style: italic; }
+    .cp-caret {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      vertical-align: -0.2em;
+      background: var(--tone);
+      animation: cp-blink 1.1s steps(1) infinite;
+    }
+    @keyframes cp-blink { 50% { opacity: 0; } }
 
-    /* Sections */
-    .cp-section { padding: 88px 0; border-bottom: 1px solid var(--border); scroll-margin-top: calc(var(--nav-h) + 60px); }
-    .cp-section:last-of-type { border-bottom: none; }
-    .cp-row { display: grid; grid-template-columns: 260px 1fr; gap: 48px; }
-    .cp-row h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); margin-top: 12px; }
-    .cp-section .eyebrow { color: var(--tone); }
-
-    .cp-about p { font-size: 1.12rem; color: var(--text); max-width: 680px; }
-    .cp-about p + p { margin-top: 16px; color: var(--muted); font-size: 1rem; }
-    .cp-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
-    .cp-highlight {
-      padding: 22px;
+    .cp-float {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      font-size: 0.82rem;
+      animation: cp-bob 6s ease-in-out infinite;
     }
-    .cp-highlight strong {
+    .cp-float b { display: block; font-weight: 600; font-size: 0.86rem; }
+    .cp-float small { color: var(--muted); }
+    .cp-float .dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--tone-soft);
+      color: var(--tone);
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+    }
+    .cp-float.one { left: -40px; bottom: -26px; }
+    .cp-float.two { right: -22px; top: -22px; animation-delay: -3s; }
+    @keyframes cp-bob { 50% { transform: translateY(-8px); } }
+    .cp-code-wrap { position: relative; min-width: 0; }
+
+    /* ---------- Stats ---------- */
+    .cp-stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 72px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cp-stat { padding: 26px 28px; }
+    .cp-stat + .cp-stat { border-left: 1px solid var(--border); }
+    .cp-stat strong {
       display: block;
       font-family: "Fraunces", Georgia, serif;
-      font-size: 1.15rem;
-      font-weight: 500;
-      margin-bottom: 4px;
+      font-size: 2.4rem;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.02em;
     }
-    .cp-highlight span { font-size: 0.9rem; color: var(--muted); }
+    .cp-stat strong sup { font-size: 0.5em; color: var(--tone); margin-left: 2px; }
+    .cp-stat > span { display: block; margin-top: 8px; font-size: 0.86rem; color: var(--muted); }
+
+    /* ---------- Marquee ---------- */
+    .cp-marquee {
+      overflow: hidden;
+      padding: 26px 0;
+      border-block: 1px solid var(--border);
+      background: var(--surface);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .cp-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: cp-scroll 40s linear infinite;
+    }
+    .cp-marquee:hover .cp-marquee-track { animation-play-state: paused; }
+    .cp-marquee span {
+      display: inline-flex;
+      align-items: center;
+      gap: 34px;
+      padding-right: 34px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 300;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .cp-marquee span:nth-child(even) { font-style: italic; color: var(--tone); }
+    .cp-marquee span::after { content: "✦"; font-size: 0.8rem; color: var(--border-strong); font-style: normal; }
+    @keyframes cp-scroll { to { transform: translateX(-50%); } }
+
+    /* ---------- Sections ---------- */
+    .cp-section { padding: 110px 0; scroll-margin-top: var(--nav-h); }
+    .cp-section + .cp-section { border-top: 1px solid var(--border); }
+    .cp-section .eyebrow { color: var(--tone); }
+
+    .cp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+    .cp-head h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: 400; margin-top: 14px; }
+    .cp-head h2 em { color: var(--tone); }
+    .cp-head p { max-width: 380px; color: var(--muted); }
+
+    /* About */
+    .cp-about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; }
+    .cp-statement {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+      font-weight: 300;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--muted);
+    }
+    .cp-statement b { font-weight: 400; color: var(--text); }
+    .cp-statement em { color: var(--tone); }
+    .cp-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+    .cp-pillar {
+      padding: 24px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .cp-pillar .ico {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--tone-soft);
+      color: var(--tone);
+      margin-bottom: 18px;
+    }
+    .cp-pillar .ico svg { width: 20px; height: 20px; }
+    .cp-pillar h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .cp-pillar p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Spotlight hover for cards */
+    .cp-spot { position: relative; isolation: isolate; }
+    .cp-spot::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(143, 100, 24, 0.08), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      z-index: -1;
+    }
+    .cp-spot:hover::before { opacity: 1; }
 
     /* Experience */
     .cp-job {
-      padding: 30px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-    }
-    .cp-job-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
-    .cp-job h3 { font-size: 1.4rem; }
-    .cp-job .company { color: var(--tone); font-weight: 500; margin-top: 2px; }
-    .cp-date { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
-    .cp-list { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
-    .cp-list li { position: relative; padding-left: 22px; color: var(--muted); }
-    .cp-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.72em;
-      width: 8px;
-      height: 1.5px;
-      background: var(--tone);
-    }
-
-    /* Projects */
-    .cp-projects { display: grid; gap: 18px; }
-    .cp-project {
       display: grid;
-      grid-template-columns: 56px 1fr;
-      gap: 22px;
-      padding: 28px;
+      grid-template-columns: 280px 1fr;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s;
+      border-radius: 22px;
+      overflow: hidden;
     }
-    .cp-project:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
-    .cp-num {
+    .cp-job-side {
+      padding: 34px;
+      background:
+        radial-gradient(rgba(28, 31, 35, 0.06) 1px, transparent 1px) 0 0 / 16px 16px,
+        var(--tone-soft);
+      border-right: 1px solid var(--border);
+    }
+    .cp-mono {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
       font-family: "Fraunces", Georgia, serif;
+      font-size: 1.5rem;
       font-style: italic;
-      font-size: 2rem;
-      line-height: 1;
       color: var(--tone);
     }
-    .cp-project-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .cp-project h3 { font-size: 1.35rem; }
-    .cp-type { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
-    .cp-project p { margin-top: 12px; color: var(--muted); }
-    .cp-status {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 9px;
+    .cp-job-side h3 { font-size: 1.25rem; margin-top: 22px; }
+    .cp-job-side .date {
+      display: inline-block;
+      margin-top: 14px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.76rem;
+      padding: 4px 10px;
       border-radius: 999px;
-      color: #3c6a52;
-      background: #e1ede5;
+      background: var(--surface);
+      color: var(--tone-deep);
     }
-    .cp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .cp-job-main { padding: 34px 38px; }
+    .cp-job-main .role { font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; }
+    .cp-job-list { list-style: none; margin-top: 22px; display: grid; gap: 16px; }
+    .cp-job-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      color: var(--muted);
+    }
+    .cp-job-list li::before {
+      content: "→";
+      color: var(--tone);
+      font-weight: 500;
+    }
+    .cp-areas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+    /* Tags */
     .cp-tag {
       font-family: "JetBrains Mono", ui-monospace, monospace;
       font-size: 0.74rem;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
     }
+    .cp-tag:hover { border-color: var(--tone); background: var(--tone-soft); }
 
-    /* Skills */
-    .cp-skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .cp-skill {
-      padding: 24px;
+    /* Projects */
+    .cp-projects { display: grid; gap: 28px; }
+    .cp-project {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: box-shadow 0.5s var(--ease), transform 0.5s var(--ease);
     }
-    .cp-skill h3 { font-size: 1.1rem; margin-bottom: 14px; }
-    .cp-skill .cp-tags { margin-top: 0; }
-    .cp-skill.wide { grid-column: 1 / -1; }
+    .cp-project:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .cp-project.flip .cp-preview { order: 2; border-right: none; border-left: 1px solid var(--border); }
 
-    /* Education + training */
-    .cp-edu { display: grid; gap: 18px; }
-    .cp-edu-card {
+    .cp-preview {
+      position: relative;
+      min-height: 340px;
+      display: grid;
+      place-items: center;
+      padding: 40px;
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .cp-preview.p1 { background: radial-gradient(rgba(28,31,35,0.06) 1px, transparent 1px) 0 0/18px 18px, #e3eaf3; }
+    .cp-preview.p2 { background: radial-gradient(rgba(28,31,35,0.06) 1px, transparent 1px) 0 0/18px 18px, #f6e4dc; }
+    .cp-preview.p3 { background: radial-gradient(rgba(28,31,35,0.06) 1px, transparent 1px) 0 0/18px 18px, #e1ede5; }
+
+    .cp-preview > * { transition: transform 0.7s var(--ease); }
+    .cp-project:hover .cp-preview > * { transform: scale(1.035) rotate(-0.6deg); }
+
+    /* Preview 1: ticket */
+    .cp-ticket {
+      width: min(340px, 100%);
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .cp-ticket-top { padding: 20px 22px 18px; }
+    .cp-ticket-brand { display: flex; justify-content: space-between; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .cp-ticket-brand b { color: #1f3a5f; }
+    .cp-route { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+    .cp-route strong { font-family: "Fraunces", Georgia, serif; font-size: 1.5rem; font-weight: 500; }
+    .cp-route .line { flex: 1; height: 0; border-top: 2px dashed #b9c6d6; position: relative; }
+    .cp-route .line::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #1f3a5f;
+      transform: translateX(-50%);
+    }
+    .cp-route-sub { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+    .cp-perf { position: relative; height: 0; border-top: 2px dashed var(--border); margin: 0 14px; }
+    .cp-perf::before, .cp-perf::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e3eaf3;
+    }
+    .cp-perf::before { left: -26px; }
+    .cp-perf::after { right: -26px; }
+    .cp-ticket-bottom { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 18px 22px 22px; }
+    .cp-mod {
       display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 26px 28px;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f3f6fa;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #1f3a5f;
+    }
+    .cp-mod::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1f3a5f; }
+
+    /* Preview 2: storefront */
+    .cp-store {
+      width: min(360px, 100%);
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .cp-store-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: #fbf9f5; }
+    .cp-store-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+    .cp-store-bar span { margin-left: 8px; flex: 1; height: 18px; border-radius: 6px; background: var(--bg); }
+    .cp-store-body { padding: 16px; }
+    .cp-store-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .cp-store-head b { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; color: #a14f36; }
+    .cp-cart { font-size: 0.7rem; padding: 4px 10px; border-radius: 999px; background: #f6e4dc; color: #a14f36; font-weight: 600; }
+    .cp-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .cp-item { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .cp-item .img { aspect-ratio: 1; }
+    .cp-item:nth-child(1) .img { background: radial-gradient(circle at 30% 30%, #f3d8c7, #c97c5d 55%, #7a3b2a); }
+    .cp-item:nth-child(2) .img { background: radial-gradient(circle at 60% 40%, #dce9ee, #7fa9b8 50%, #2f5d6c); }
+    .cp-item:nth-child(3) .img { background: radial-gradient(circle at 40% 60%, #f4e9d4, #d9b36b 50%, #8f6418); }
+    .cp-item .meta { padding: 6px 8px; }
+    .cp-item .meta i { display: block; height: 6px; border-radius: 3px; background: var(--border); }
+    .cp-item .meta i + i { width: 55%; margin-top: 5px; background: #ecc9ba; }
+    .cp-pay {
+      margin-top: 14px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #1c1f23;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Preview 3: benchmark */
+    .cp-bench {
+      width: min(360px, 100%);
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 20px 22px 22px;
+    }
+    .cp-bench-head { display: flex; justify-content: space-between; align-items: center; }
+    .cp-bench-head b { font-size: 0.86rem; }
+    .cp-bench-head span { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.7rem; padding: 3px 8px; border-radius: 6px; background: #e1ede5; color: #3c6a52; }
+    .cp-legend { display: flex; gap: 14px; margin: 12px 0 16px; font-size: 0.72rem; color: var(--muted); }
+    .cp-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+    .cp-bars { display: grid; gap: 12px; }
+    .cp-bar-row { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 10px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.7rem; color: var(--muted); }
+    .cp-bar-pair { display: grid; gap: 4px; }
+    .cp-bar-pair i { display: block; height: 8px; border-radius: 4px; transform-origin: left; transform: scaleX(0); transition: transform 1.2s var(--ease); }
+    .cp-legend .lg-pd { background: #1f3a5f; }
+    .cp-legend .lg-dk { background: #8fb39c; }
+    .bw30 { width: 30%; }
+    .bw34 { width: 34%; }
+    .bw38 { width: 38%; }
+    .bw42 { width: 42%; }
+    .bw58 { width: 58%; }
+    .bw64 { width: 64%; }
+    .bw72 { width: 72%; }
+    .bw86 { width: 86%; }
+    .cp-bench.in .cp-bar-pair i { transform: scaleX(1); }
+    .cp-bar-pair i:first-child { background: #1f3a5f; }
+    .cp-bar-pair i:last-child { background: #8fb39c; }
+
+    .cp-project-body { padding: 44px 44px 40px; display: flex; flex-direction: column; }
+    .cp-project-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .cp-project-num { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.1rem; color: var(--tone); }
+    .cp-badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #3c6a52;
+      background: #e1ede5;
+    }
+    .cp-project h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); font-weight: 400; margin-top: 18px; }
+    .cp-project .type { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .cp-project p { color: var(--muted); margin-top: 18px; }
+    .cp-project .cp-tags { margin-top: auto; padding-top: 26px; }
+    .cp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Skills bento */
+    .cp-bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+    .cp-skill {
+      padding: 28px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 20px;
     }
-    .cp-edu-card h3 { font-size: 1.2rem; }
-    .cp-edu-card p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .cp-skill.w3 { grid-column: span 3; }
+    .cp-skill.w2 { grid-column: span 2; }
+    .cp-skill.w4 { grid-column: span 4; }
+    .cp-skill-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+    .cp-skill h3 { font-size: 1.2rem; }
+    .cp-skill .count { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.74rem; color: var(--muted); }
+    .cp-skill.feature {
+      background:
+        radial-gradient(rgba(28, 31, 35, 0.06) 1px, transparent 1px) 0 0 / 16px 16px,
+        var(--tone-soft);
+      border-color: transparent;
+    }
+    .cp-skill.feature .cp-tag { background: var(--surface); border-color: transparent; }
+    .cp-big-skill {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2.6rem;
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .cp-big-skill em { color: var(--tone); }
+
+    /* Education timeline */
+    .cp-timeline { position: relative; display: grid; gap: 0; }
+    .cp-tl-item {
+      display: grid;
+      grid-template-columns: 160px 40px 1fr;
+      align-items: start;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cp-tl-item:first-child { border-top: 1px solid var(--border); }
+    .cp-tl-date { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.78rem; color: var(--muted); padding-top: 6px; }
+    .cp-tl-dot { width: 12px; height: 12px; margin-top: 9px; border-radius: 50%; border: 2px solid var(--tone); background: var(--bg); }
+    .cp-tl-item:first-child .cp-tl-dot { background: var(--tone); }
+    .cp-tl-item h3 { font-size: 1.35rem; font-weight: 400; }
+    .cp-tl-item p { color: var(--muted); margin-top: 4px; }
 
     /* Contact */
     .cp-contact {
-      padding: 56px;
-      border-radius: 24px;
-      background: var(--text);
-      color: #fff;
       position: relative;
+      padding: 80px 64px;
+      border-radius: 28px;
+      background: #1c1f23;
+      color: #fff;
       overflow: hidden;
+      text-align: center;
     }
-    .cp-contact::after {
+    .cp-contact::before {
       content: "";
       position: absolute;
-      right: -90px;
-      bottom: -90px;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 0 0 44px rgba(255, 255, 255, 0.03), 0 0 0 88px rgba(255, 255, 255, 0.02);
+      inset: 0;
+      background:
+        radial-gradient(600px circle at 50% 0%, rgba(230, 201, 143, 0.16), transparent 60%),
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 22px 22px;
+      pointer-events: none;
     }
-    .cp-contact .eyebrow { color: #e6c98f; }
-    .cp-contact h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 14px 0 10px; }
+    .cp-contact > * { position: relative; }
+    .cp-contact .eyebrow { color: #e6c98f; justify-content: center; }
+    .cp-contact h2 {
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      margin: 18px 0 14px;
+    }
     .cp-contact h2 em { color: #e6c98f; }
-    .cp-contact > p { color: rgba(255, 255, 255, 0.65); max-width: 520px; }
-    .cp-links { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
-    .cp-link {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 18px 20px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.04);
-      transition: background 0.25s, border-color 0.25s, transform 0.3s var(--ease);
-    }
-    .cp-link:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.3); transform: translateY(-3px); }
-    .cp-link small { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-    .cp-link span { font-size: 0.95rem; word-break: break-all; }
+    .cp-contact > p { color: rgba(255, 255, 255, 0.62); max-width: 480px; margin: 0 auto; }
 
-    @media (max-width: 1000px) {
-      .cp-intro { grid-template-columns: 1fr; gap: 40px; }
-      .cp-row { grid-template-columns: 1fr; gap: 24px; }
+    .cp-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 36px;
+      padding: 8px 8px 8px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .cp-email a { font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 500; }
+    .cp-email a:hover { color: #e6c98f; }
+    .cp-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 12px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 999px;
+      background: #fff;
+      color: #1c1f23;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .cp-copy:hover { background: #e6c98f; }
+    .cp-copy svg { width: 15px; height: 15px; }
+
+    .cp-contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .cp-contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .cp-contact-links a:hover { border-color: rgba(255, 255, 255, 0.4); color: #fff; background: rgba(255, 255, 255, 0.05); }
+    .cp-contact-links svg { width: 16px; height: 16px; }
+
+    /* Back to top */
+    .cp-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s var(--ease);
+    }
+    .cp-top.show { opacity: 1; transform: none; pointer-events: auto; }
+    .cp-top svg { width: 18px; height: 18px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cp-marquee-track { animation: none; }
+      .cp-bar-pair i { transform: scaleX(1); }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1040px) {
+      .cp-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+      .cp-code { transform: none; }
+      .cp-float.one { left: -8px; }
+      .cp-float.two { right: -8px; }
+      .cp-about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .cp-job { grid-template-columns: minmax(0, 1fr); }
+      .cp-job-side { border-right: none; border-bottom: 1px solid var(--border); }
+      .cp-project, .cp-project.flip { grid-template-columns: minmax(0, 1fr); }
+      .cp-project.flip .cp-preview { order: 0; border-left: none; }
+      .cp-preview { border-right: none; border-bottom: 1px solid var(--border); }
+      .cp-head { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 760px) {
-      .cp-highlights, .cp-skills, .cp-links { grid-template-columns: 1fr; }
-      .cp-project { grid-template-columns: 1fr; gap: 10px; padding: 24px; }
-      .cp-section { padding: 64px 0; }
-      .cp-contact { padding: 36px 24px; }
+      .cp-stats { grid-template-columns: repeat(2, 1fr); }
+      .cp-stat:nth-child(3) { border-left: none; }
+      .cp-stat:nth-child(n + 3) { border-top: 1px solid var(--border); }
+      .cp-pillars { grid-template-columns: 1fr; }
+      .cp-bento { grid-template-columns: 1fr; }
+      .cp-skill.w2, .cp-skill.w3, .cp-skill.w4 { grid-column: auto; }
+      .cp-tl-item { grid-template-columns: 24px 1fr; }
+      .cp-tl-date { grid-column: 2; padding: 0 0 4px; }
+      .cp-tl-dot { grid-row: 1 / span 2; grid-column: 1; margin-top: 4px; }
+      .cp-section { padding: 76px 0; }
+      .cp-project-body { padding: 30px 26px; }
+      .cp-preview { min-height: 280px; padding: 28px; }
+      .cp-contact { padding: 56px 22px; }
+      .cp-email { flex-direction: column; padding: 16px; border-radius: 20px; }
+      .cp-copy { margin: 10px 0 0; }
+      .cp-float { display: none; }
     }
   </style>
 </head>
@@ -292,236 +785,327 @@
     </div>
   </nav>
 
-  <!-- =================== Intro =================== -->
-  <header class="cp-hero">
+  <!-- =================== Hero =================== -->
+  <header class="cp-hero" id="top">
     <div class="container">
       <a href="../index.html#students" class="back">&larr; All students</a>
 
-      <div class="cp-intro">
+      <div class="cp-hero-grid">
         <div>
-          <span class="eyebrow reveal">Portfolio &middot; Python Developer</span>
-          <h1 class="reveal d1">Hi, I'm Chandu.<br />I build with <em>Python &amp; data.</em></h1>
-          <p class="cp-lead reveal d2">
-            Python Developer with hands-on experience in scripting, SQL, automation,
-            debugging and application maintenance. I enjoy turning data and
-            backend logic into tools that just work.
+          <span class="cp-status reveal"><span class="cp-pulse"></span>Currently building <b>Quick E Ticket</b></span>
+
+          <h1 class="cp-name reveal d1">Chandu <em>Injumalla</em></h1>
+
+          <p class="cp-tagline reveal d2">
+            <strong>Python Developer.</strong> I work with Python, SQL and automation,
+            and turn data and backend logic into tools that simply work.
           </p>
-          <div class="cp-actions reveal d3">
-            <a href="#projects" class="btn btn-primary">See my projects <span class="arrow">&rarr;</span></a>
-            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+
+          <div class="cp-hero-actions reveal d3">
+            <a href="#work" class="btn btn-primary">View my work <span class="arrow">&rarr;</span></a>
+            <div class="cp-socials">
+              <a class="cp-icon-btn" href="https://github.com/ChanduInjumalla" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              </a>
+              <a class="cp-icon-btn" href="https://linkedin.com/in/chanduinjumalla" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              </a>
+              <a class="cp-icon-btn" href="mailto:ichandu2003@gmail.com" aria-label="Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+            </div>
           </div>
         </div>
 
-        <aside class="cp-id-card reveal d2">
-          <div class="cp-id-top"></div>
-          <div class="cp-id-body">
-            <span class="avatar">C</span>
-            <h2>Chandu Injumalla</h2>
-            <span class="role">Python Developer</span>
-            <ul class="cp-facts">
-              <li><span>Focus</span><span>Python &middot; SQL &middot; Automation</span></li>
-              <li><span>Experience</span><span>Maniere Software Technologies</span></li>
-              <li><span>Education</span><span>B.Tech CSE, 2025</span></li>
-              <li><span>Branch</span><span class="chip">chandu</span></li>
-            </ul>
+        <!-- Code window -->
+        <div class="cp-code-wrap reveal d2">
+          <div class="cp-code">
+            <div class="cp-code-bar">
+              <i></i><i></i><i></i>
+              <span>chandu.py</span>
+              <span class="cp-lang">Python</span>
+            </div>
+<pre><code><span class="ln"><span class="k">class</span> <span class="c">Chandu</span>(<span class="c">Developer</span>):</span><span class="ln">    role  = <span class="s">"Python Developer"</span></span><span class="ln">    stack = [<span class="s">"Python"</span>, <span class="s">"SQL"</span>, <span class="s">"Pandas"</span>, <span class="s">"DuckDB"</span>]</span><span class="ln">    tools = [<span class="s">"Git"</span>, <span class="s">"Streamlit"</span>, <span class="s">"Power BI"</span>]</span><span class="ln"></span><span class="ln">    <span class="k">def</span> <span class="f">build</span>(self, idea):</span><span class="ln">        <span class="cm"># clean data, solid logic, shipped</span></span><span class="ln">        <span class="k">return</span> <span class="f">ship</span>(<span class="f">automate</span>(idea))</span><span class="ln"></span><span class="ln"><span class="f">Chandu</span>().<span class="f">build</span>(<span class="s">"your next idea"</span>)<span class="cp-caret"></span></span></code></pre>
           </div>
-        </aside>
+          <div class="cp-float one"><span class="dot">B</span><div><b>B.Tech, CSE</b><small>Class of 2025</small></div></div>
+          <div class="cp-float two"><span class="dot">✓</span><div><b>3 projects</b><small>Backend · Web · Data</small></div></div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="cp-stats reveal">
+        <div class="cp-stat"><strong><span data-count="1">0</span><sup>+</sup></strong><span>Year of professional experience</span></div>
+        <div class="cp-stat"><strong><span data-count="3">0</span></strong><span>Featured projects</span></div>
+        <div class="cp-stat"><strong><span data-count="18">0</span></strong><span>Skills, tools &amp; libraries</span></div>
+        <div class="cp-stat"><strong>&rsquo;<span data-count="25">0</span></strong><span>B.Tech in Computer Science</span></div>
       </div>
     </div>
   </header>
 
-  <!-- =================== Section tabs =================== -->
-  <nav class="cp-tabs" aria-label="Portfolio sections">
-    <div class="container">
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+  <!-- =================== Marquee =================== -->
+  <div class="cp-marquee" aria-hidden="true">
+    <div class="cp-marquee-track">
+      <span>Python</span><span>SQL</span><span>Pandas</span><span>DuckDB</span><span>Streamlit</span><span>Automation</span><span>NumPy</span><span>MySQL</span><span>Power BI</span><span>Git</span><span>REST APIs</span><span>Azure</span>
+      <span>Python</span><span>SQL</span><span>Pandas</span><span>DuckDB</span><span>Streamlit</span><span>Automation</span><span>NumPy</span><span>MySQL</span><span>Power BI</span><span>Git</span><span>REST APIs</span><span>Azure</span>
     </div>
-  </nav>
+  </div>
 
   <main class="container">
 
-    <!-- About -->
+    <!-- =================== About =================== -->
     <section id="about" class="cp-section">
-      <div class="cp-row">
+      <div class="cp-about">
         <div>
-          <span class="eyebrow reveal">01 &middot; About</span>
-          <h2 class="reveal d1">About me</h2>
+          <span class="eyebrow reveal">About</span>
         </div>
-        <div class="cp-about">
-          <p class="reveal">
-            I'm a Python Developer with a background in Computer Science. I work across
-            Python scripting, SQL, automation, debugging and application maintenance.
+        <div>
+          <p class="cp-statement reveal">
+            I'm a <b>Python Developer</b> with a background in Computer Science.
+            I write scripts and SQL that <b>process and validate data</b>, automate
+            routine work and <em>keep applications running smoothly.</em>
           </p>
-          <p class="reveal d1">
-            I'm comfortable with object-oriented programming, data processing and Git-based
-            workflows, and I've built practical projects in backend systems, e-commerce and
-            performance analytics.
-          </p>
-          <div class="cp-highlights">
-            <div class="cp-highlight reveal"><strong>Backend</strong><span>Python OOP, REST API fundamentals, SQL</span></div>
-            <div class="cp-highlight reveal d1"><strong>Data</strong><span>Pandas, DuckDB, Streamlit, Power BI</span></div>
-            <div class="cp-highlight reveal d2"><strong>Workflow</strong><span>Git, GitHub, debugging, testing</span></div>
+          <div class="cp-pillars">
+            <div class="cp-pillar cp-spot reveal">
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 5l-3 14"/></svg></div>
+              <h3>Backend</h3>
+              <p>Python OOP, REST API fundamentals and SQL for application logic.</p>
+            </div>
+            <div class="cp-pillar cp-spot reveal d1">
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+              <h3>Data</h3>
+              <p>Pandas, DuckDB, Streamlit and Power BI for analysis and dashboards.</p>
+            </div>
+            <div class="cp-pillar cp-spot reveal d2">
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-3 4-6 4H8.5"/></svg></div>
+              <h3>Workflow</h3>
+              <p>Git and GitHub, debugging, functional testing and automation.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Experience -->
+    <!-- =================== Experience =================== -->
     <section id="experience" class="cp-section">
-      <div class="cp-row">
+      <div class="cp-head">
         <div>
-          <span class="eyebrow reveal">02 &middot; Experience</span>
-          <h2 class="reveal d1">Where I've worked</h2>
+          <span class="eyebrow reveal">Experience</span>
+          <h2 class="reveal d1">Where I've <em>worked</em></h2>
         </div>
-        <article class="cp-job reveal">
-          <div class="cp-job-head">
-            <div>
-              <h3>Python Developer</h3>
-              <div class="company">Maniere Software Technologies</div>
-            </div>
-            <span class="cp-date">AUG 2025 &ndash; OCT 2026</span>
-          </div>
-          <ul class="cp-list">
+        <p class="reveal d2">Hands-on work across data processing, application maintenance and testing.</p>
+      </div>
+
+      <article class="cp-job reveal">
+        <div class="cp-job-side">
+          <div class="cp-mono">M</div>
+          <h3>Maniere Software Technologies</h3>
+          <span class="date">AUG 2025 &ndash; OCT 2026</span>
+        </div>
+        <div class="cp-job-main">
+          <div class="role">Python Developer</div>
+          <ul class="cp-job-list">
             <li>Used Python scripts and SQL queries for application data processing, record validation and routine development workflows.</li>
             <li>Applied Python OOP concepts to support application features, maintenance and code updates.</li>
             <li>Assisted with automation, debugging and functional testing; tracked code changes using Git and GitHub.</li>
             <li>Reviewed data outputs, troubleshot script-level issues and gained exposure to Azure development concepts.</li>
           </ul>
+          <div class="cp-areas">
+            <span class="cp-tag">Python</span><span class="cp-tag">SQL</span><span class="cp-tag">OOP</span><span class="cp-tag">Automation</span><span class="cp-tag">Testing</span><span class="cp-tag">Git</span><span class="cp-tag">Azure</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================== Projects =================== -->
+    <section id="work" class="cp-section">
+      <div class="cp-head">
+        <div>
+          <span class="eyebrow reveal">Selected work</span>
+          <h2 class="reveal d1">Things I've <em>built</em></h2>
+        </div>
+        <p class="reveal d2">From backend systems to storefronts and data dashboards.</p>
+      </div>
+
+      <div class="cp-projects">
+
+        <!-- Project 1 -->
+        <article class="cp-project reveal">
+          <div class="cp-preview p1" aria-hidden="true">
+            <div class="cp-ticket">
+              <div class="cp-ticket-top">
+                <div class="cp-ticket-brand"><b>Quick E Ticket</b><span>Booking</span></div>
+                <div class="cp-route"><strong>From</strong><span class="line"></span><strong>To</strong></div>
+                <div class="cp-route-sub"><span>Departure</span><span>Arrival</span></div>
+              </div>
+              <div class="cp-perf"></div>
+              <div class="cp-ticket-bottom">
+                <span class="cp-mod">Booking</span>
+                <span class="cp-mod">Cancellation</span>
+                <span class="cp-mod">Reconciliation</span>
+                <span class="cp-mod">Multi-tenant admin</span>
+              </div>
+            </div>
+          </div>
+          <div class="cp-project-body">
+            <div class="cp-project-meta"><span class="cp-project-num">01</span><span class="cp-badge">In development</span></div>
+            <h3>Quick E Ticket</h3>
+            <div class="type">Bus Booking Platform</div>
+            <p>A backend-first bus ticketing platform covering booking, cancellation, reconciliation and multi-tenant administration workflows.</p>
+            <div class="cp-tags"><span class="cp-tag">Python</span><span class="cp-tag">Backend</span><span class="cp-tag">SQL</span><span class="cp-tag">Multi-tenant</span></div>
+          </div>
         </article>
+
+        <!-- Project 2 -->
+        <article class="cp-project flip reveal">
+          <div class="cp-preview p2" aria-hidden="true">
+            <div class="cp-store">
+              <div class="cp-store-bar"><i></i><i></i><i></i><span></span></div>
+              <div class="cp-store-body">
+                <div class="cp-store-head"><b>Bablu Resin Arts</b><span class="cp-cart">Cart · 2</span></div>
+                <div class="cp-items">
+                  <div class="cp-item"><div class="img"></div><div class="meta"><i></i><i></i></div></div>
+                  <div class="cp-item"><div class="img"></div><div class="meta"><i></i><i></i></div></div>
+                  <div class="cp-item"><div class="img"></div><div class="meta"><i></i><i></i></div></div>
+                </div>
+                <div class="cp-pay">Checkout with Razorpay</div>
+              </div>
+            </div>
+          </div>
+          <div class="cp-project-body">
+            <div class="cp-project-meta"><span class="cp-project-num">02</span></div>
+            <h3>Bablu Resin Arts</h3>
+            <div class="type">E-commerce Website</div>
+            <p>A React and Firebase storefront with product browsing, customer authentication, Razorpay checkout and order management.</p>
+            <div class="cp-tags"><span class="cp-tag">React</span><span class="cp-tag">Firebase</span><span class="cp-tag">Razorpay</span><span class="cp-tag">Authentication</span></div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="cp-project reveal">
+          <div class="cp-preview p3" aria-hidden="true">
+            <div class="cp-bench">
+              <div class="cp-bench-head"><b>Aggregation benchmark</b><span>1M rows</span></div>
+              <div class="cp-legend"><span><i class="lg-pd"></i>Pandas</span><span><i class="lg-dk"></i>DuckDB</span></div>
+              <div class="cp-bars">
+                <div class="cp-bar-row">groupby<div class="cp-bar-pair"><i class="bw86"></i><i class="bw38"></i></div></div>
+                <div class="cp-bar-row">sum<div class="cp-bar-pair"><i class="bw58"></i><i class="bw30"></i></div></div>
+                <div class="cp-bar-row">mean<div class="cp-bar-pair"><i class="bw64"></i><i class="bw34"></i></div></div>
+                <div class="cp-bar-row">filter<div class="cp-bar-pair"><i class="bw72"></i><i class="bw42"></i></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="cp-project-body">
+            <div class="cp-project-meta"><span class="cp-project-num">03</span></div>
+            <h3>Pandas vs DuckDB</h3>
+            <div class="type">Benchmark Dashboard</div>
+            <p>A Python and Streamlit dashboard comparing Pandas and DuckDB aggregations on a 1-million-row CSV dataset, visualised with Plotly.</p>
+            <div class="cp-tags"><span class="cp-tag">Python</span><span class="cp-tag">Pandas</span><span class="cp-tag">DuckDB</span><span class="cp-tag">Streamlit</span><span class="cp-tag">Plotly</span></div>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects" class="cp-section">
-      <div class="cp-row">
-        <div>
-          <span class="eyebrow reveal">03 &middot; Projects</span>
-          <h2 class="reveal d1">Things I've built</h2>
-        </div>
-        <div class="cp-projects">
-          <article class="cp-project reveal">
-            <span class="cp-num">01</span>
-            <div>
-              <div class="cp-project-head">
-                <h3>Quick E Ticket</h3>
-                <span class="cp-status">In development</span>
-              </div>
-              <div class="cp-type">Bus Booking Platform</div>
-              <p>A backend-first bus ticketing platform covering booking, cancellation, reconciliation and multi-tenant administration workflows.</p>
-              <div class="cp-tags">
-                <span class="cp-tag">Python</span><span class="cp-tag">Backend</span><span class="cp-tag">SQL</span><span class="cp-tag">Multi-tenant</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="cp-project reveal d1">
-            <span class="cp-num">02</span>
-            <div>
-              <div class="cp-project-head"><h3>Bablu Resin Arts</h3></div>
-              <div class="cp-type">E-commerce Website</div>
-              <p>A React and Firebase storefront with product browsing, customer authentication, Razorpay checkout and order management.</p>
-              <div class="cp-tags">
-                <span class="cp-tag">React</span><span class="cp-tag">Firebase</span><span class="cp-tag">Razorpay</span><span class="cp-tag">Auth</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="cp-project reveal d2">
-            <span class="cp-num">03</span>
-            <div>
-              <div class="cp-project-head"><h3>Pandas vs DuckDB</h3></div>
-              <div class="cp-type">Benchmark Dashboard</div>
-              <p>A Python and Streamlit dashboard comparing Pandas and DuckDB aggregations on a 1-million-row CSV dataset, visualised with Plotly.</p>
-              <div class="cp-tags">
-                <span class="cp-tag">Python</span><span class="cp-tag">Pandas</span><span class="cp-tag">DuckDB</span><span class="cp-tag">Streamlit</span><span class="cp-tag">Plotly</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
+    <!-- =================== Skills =================== -->
     <section id="skills" class="cp-section">
-      <div class="cp-row">
+      <div class="cp-head">
         <div>
-          <span class="eyebrow reveal">04 &middot; Skills</span>
-          <h2 class="reveal d1">My toolkit</h2>
+          <span class="eyebrow reveal">Skills</span>
+          <h2 class="reveal d1">My <em>toolkit</em></h2>
         </div>
-        <div class="cp-skills">
-          <div class="cp-skill reveal">
-            <h3>Programming</h3>
-            <div class="cp-tags"><span class="cp-tag">Python</span><span class="cp-tag">SQL</span><span class="cp-tag">Java</span></div>
-          </div>
-          <div class="cp-skill reveal d1">
-            <h3>Libraries</h3>
-            <div class="cp-tags"><span class="cp-tag">Pandas</span><span class="cp-tag">NumPy</span><span class="cp-tag">BeautifulSoup</span></div>
-          </div>
-          <div class="cp-skill wide reveal">
-            <h3>Development</h3>
-            <div class="cp-tags"><span class="cp-tag">Python OOP</span><span class="cp-tag">REST API fundamentals</span><span class="cp-tag">Debugging</span><span class="cp-tag">Functional testing</span></div>
-          </div>
-          <div class="cp-skill wide reveal">
-            <h3>Tools &amp; Databases</h3>
-            <div class="cp-tags"><span class="cp-tag">Git</span><span class="cp-tag">GitHub</span><span class="cp-tag">MySQL</span><span class="cp-tag">DuckDB</span><span class="cp-tag">Streamlit</span><span class="cp-tag">Power BI</span><span class="cp-tag">Excel</span></div>
-          </div>
-          <div class="cp-skill wide reveal">
-            <h3>Cloud</h3>
-            <div class="cp-tags"><span class="cp-tag">Microsoft Azure (exposure)</span></div>
-          </div>
+        <p class="reveal d2">The languages, libraries and tools I use day to day.</p>
+      </div>
+
+      <div class="cp-bento">
+        <div class="cp-skill feature w4 cp-spot reveal">
+          <div class="cp-skill-top"><h3>Programming</h3><span class="count">03</span></div>
+          <div class="cp-big-skill">Python, <em>SQL</em> &amp; Java</div>
+          <div class="cp-tags"><span class="cp-tag">Python</span><span class="cp-tag">SQL</span><span class="cp-tag">Java</span></div>
+        </div>
+        <div class="cp-skill w2 cp-spot reveal d1">
+          <div class="cp-skill-top"><h3>Libraries</h3><span class="count">03</span></div>
+          <div class="cp-tags"><span class="cp-tag">Pandas</span><span class="cp-tag">NumPy</span><span class="cp-tag">BeautifulSoup</span></div>
+        </div>
+        <div class="cp-skill w3 cp-spot reveal">
+          <div class="cp-skill-top"><h3>Development</h3><span class="count">04</span></div>
+          <div class="cp-tags"><span class="cp-tag">Python OOP</span><span class="cp-tag">REST API fundamentals</span><span class="cp-tag">Debugging</span><span class="cp-tag">Functional testing</span></div>
+        </div>
+        <div class="cp-skill w3 cp-spot reveal d1">
+          <div class="cp-skill-top"><h3>Tools &amp; Databases</h3><span class="count">07</span></div>
+          <div class="cp-tags"><span class="cp-tag">Git</span><span class="cp-tag">GitHub</span><span class="cp-tag">MySQL</span><span class="cp-tag">DuckDB</span><span class="cp-tag">Streamlit</span><span class="cp-tag">Power BI</span><span class="cp-tag">Excel</span></div>
+        </div>
+        <div class="cp-skill w2 cp-spot reveal">
+          <div class="cp-skill-top"><h3>Cloud</h3><span class="count">01</span></div>
+          <div class="cp-tags"><span class="cp-tag">Microsoft Azure (exposure)</span></div>
+        </div>
+        <div class="cp-skill w4 cp-spot reveal d1">
+          <div class="cp-skill-top"><h3>Training</h3><span class="count">02</span></div>
+          <div class="cp-tags"><span class="cp-tag">Python Backend Development</span><span class="cp-tag">Data Analytics &amp; Automation</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Education & training -->
+    <!-- =================== Education =================== -->
     <section id="education" class="cp-section">
-      <div class="cp-row">
+      <div class="cp-head">
         <div>
-          <span class="eyebrow reveal">05 &middot; Education</span>
-          <h2 class="reveal d1">Education &amp; training</h2>
+          <span class="eyebrow reveal">Education</span>
+          <h2 class="reveal d1">Learning &amp; <em>training</em></h2>
         </div>
-        <div class="cp-edu">
-          <div class="cp-edu-card reveal">
-            <div>
-              <h3>Ideal Institute of Technology</h3>
-              <p>Bachelor of Technology in Computer Science and Engineering &middot; Kakinada, Andhra Pradesh</p>
-            </div>
-            <span class="cp-date">2021 &ndash; 2025</span>
+      </div>
+
+      <div class="cp-timeline">
+        <div class="cp-tl-item reveal">
+          <span class="cp-tl-date">2021 &ndash; 2025</span>
+          <span class="cp-tl-dot"></span>
+          <div>
+            <h3>Ideal Institute of Technology</h3>
+            <p>Bachelor of Technology in Computer Science and Engineering &middot; Kakinada, Andhra Pradesh</p>
           </div>
-          <div class="cp-edu-card reveal d1">
-            <div>
-              <h3>Python Backend Development</h3>
-              <p>Independent practice in OOP, API fundamentals, debugging and SQL.</p>
-            </div>
-            <span class="cp-date">TRAINING</span>
+        </div>
+        <div class="cp-tl-item reveal d1">
+          <span class="cp-tl-date">Training</span>
+          <span class="cp-tl-dot"></span>
+          <div>
+            <h3>Python Backend Development</h3>
+            <p>Independent practice in OOP, API fundamentals, debugging and SQL.</p>
           </div>
-          <div class="cp-edu-card reveal d2">
-            <div>
-              <h3>Data Analytics &amp; Automation</h3>
-              <p>Project-based practice with Pandas, DuckDB, Streamlit and visualization.</p>
-            </div>
-            <span class="cp-date">TRAINING</span>
+        </div>
+        <div class="cp-tl-item reveal d2">
+          <span class="cp-tl-date">Training</span>
+          <span class="cp-tl-dot"></span>
+          <div>
+            <h3>Data Analytics &amp; Automation</h3>
+            <p>Project-based practice with Pandas, DuckDB, Streamlit and visualization.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
+    <!-- =================== Contact =================== -->
     <section id="contact" class="cp-section">
       <div class="cp-contact reveal">
-        <span class="eyebrow">06 &middot; Contact</span>
-        <h2>Let's build something <em>together.</em></h2>
-        <p>Open to conversations about Python, backend and data roles. The fastest way to reach me is email.</p>
-        <div class="cp-links">
-          <a class="cp-link" href="mailto:ichandu2003@gmail.com"><small>Email</small><span>ichandu2003@gmail.com</span></a>
-          <a class="cp-link" href="https://github.com/ChanduInjumalla" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/ChanduInjumalla</span></a>
-          <a class="cp-link" href="https://linkedin.com/in/chanduinjumalla" target="_blank" rel="noopener"><small>LinkedIn</small><span>linkedin.com/in/chanduinjumalla</span></a>
+        <span class="eyebrow">Contact</span>
+        <h2>Let's <em>talk.</em></h2>
+        <p>Have a role, a project or a question about Python and data? My inbox is open.</p>
+
+        <div class="cp-email">
+          <a href="mailto:ichandu2003@gmail.com">ichandu2003@gmail.com</a>
+          <button type="button" class="cp-copy" data-email="ichandu2003@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+
+        <div class="cp-contact-links">
+          <a href="https://github.com/ChanduInjumalla" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/chanduinjumalla" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            LinkedIn
+          </a>
         </div>
       </div>
     </section>
@@ -535,23 +1119,73 @@
     </div>
   </footer>
 
+  <a href="#top" class="cp-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
   <script src="../js/main.js"></script>
 
-  <!-- ===== Chandu's own script: highlight the active section tab ===== -->
+  <!-- ===== Chandu's own script ===== -->
   <script>
     (() => {
-      const links = document.querySelectorAll(".cp-tabs a");
-      const sections = [...links].map((a) => document.querySelector(a.getAttribute("href")));
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + entry.target.id));
-          });
-        },
-        { rootMargin: "-45% 0px -50% 0px" }
-      );
-      sections.forEach((s) => s && io.observe(s));
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Count-up numbers in the stats row
+      const counters = document.querySelectorAll("[data-count]");
+      const countIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const end = +el.dataset.count;
+          if (reduce) { el.textContent = String(end).padStart(2, "0"); return; }
+          const start = performance.now();
+          const tick = (now) => {
+            const p = Math.min((now - start) / 1400, 1);
+            const v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+            el.textContent = String(v).padStart(2, "0");
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          countIO.unobserve(el);
+        });
+      }, { threshold: 0.6 });
+      counters.forEach((c) => countIO.observe(c));
+
+      // Animate benchmark bars when visible
+      const bench = document.querySelector(".cp-bench");
+      if (bench) {
+        new IntersectionObserver((entries, io) => {
+          if (entries[0].isIntersecting) { bench.classList.add("in"); io.disconnect(); }
+        }, { threshold: 0.4 }).observe(bench);
+      }
+
+      // Soft spotlight that follows the cursor on cards
+      document.querySelectorAll(".cp-spot").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+      });
+
+      // Copy email button
+      const copyBtn = document.querySelector(".cp-copy");
+      copyBtn?.addEventListener("click", async () => {
+        const label = copyBtn.querySelector("span");
+        try {
+          await navigator.clipboard.writeText(copyBtn.dataset.email);
+          label.textContent = "Copied!";
+        } catch {
+          label.textContent = "Select & copy";
+        }
+        setTimeout(() => (label.textContent = "Copy"), 1800);
+      });
+
+      // Back-to-top button
+      const topBtn = document.querySelector(".cp-top");
+      const onScroll = () => topBtn.classList.toggle("show", window.scrollY > 700);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
     })();
   </script>
 </body>
