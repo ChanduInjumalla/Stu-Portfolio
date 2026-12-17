@@ -1,4 +1,4 @@
-# 🎓 Students Portal: Build Your Portfolio
+# 🎓 Blueudyog Team Portal: Build Your Portfolio
 
 Welcome! This is our team website. The **home page is already done**.
 Each of you has **one empty page** in this website. Your task is to turn that page into **your own portfolio**.
