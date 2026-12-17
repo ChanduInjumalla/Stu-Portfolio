@@ -8,6 +8,127 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
+
+  <style>
+    /* ============ Swapnakala's portfolio styles (scoped to this page) ============ */
+    .portfolio-section { padding: 64px 0 8px; }
+    .portfolio-section:last-of-type { padding-bottom: 64px; }
+
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
+    .section-head .num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem; color: var(--tone); letter-spacing: 0.08em;
+    }
+    .section-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+    .section-head .rule { flex: 1; height: 1px; background: var(--border-strong); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow-sm);
+    }
+
+    /* Hero intro */
+    .intro-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: stretch; }
+    .intro-card h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin-bottom: 14px; }
+    .intro-card h2 em { color: var(--tone); font-style: italic; }
+    .intro-card p { color: var(--muted); max-width: 58ch; }
+    .intro-card p + p { margin-top: 12px; }
+    .intro-side {
+      display: flex; flex-direction: column; gap: 14px; justify-content: center;
+      background: var(--tone-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 28px;
+    }
+    .fact { display: flex; gap: 12px; align-items: baseline; }
+    .fact .k {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--tone); min-width: 88px;
+    }
+    .fact .v { font-size: 0.95rem; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .skill-card h3 {
+      font-size: 1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
+    }
+    .skill-card h3::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--tone); display: inline-block; flex: none;
+    }
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.82rem; padding: 5px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border);
+    }
+
+    /* Project */
+    .project-card { border-left: 3px solid var(--tone); }
+    .project-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .project-card p { color: var(--muted); }
+    .project-meta {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+    }
+    .project-meta .chip {
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem;
+      background: var(--tone-soft); color: var(--tone); border: 1px solid var(--border);
+    }
+    .modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 18px; }
+    .module {
+      font-size: 0.88rem; padding: 10px 14px; border: 1px dashed var(--border-strong);
+      border-radius: 10px; color: var(--muted); background: var(--bg);
+    }
+    .module b { color: var(--text); font-weight: 600; }
+
+    /* Education timeline */
+    .timeline { position: relative; margin-left: 8px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 0; top: 6px; bottom: 6px;
+      width: 2px; background: var(--border-strong);
+    }
+    .t-item { position: relative; padding: 0 0 28px 30px; }
+    .t-item:last-child { padding-bottom: 0; }
+    .t-item::before {
+      content: ""; position: absolute; left: -6px; top: 6px; width: 14px; height: 14px;
+      border-radius: 50%; background: var(--tone-soft); border: 2px solid var(--tone);
+    }
+    .t-item .year {
+      font-family: "JetBrains Mono", monospace; font-size: 0.76rem; color: var(--tone); letter-spacing: 0.06em;
+    }
+    .t-item h3 { font-size: 1.08rem; margin: 4px 0 2px; }
+    .t-item .place { color: var(--muted); font-size: 0.92rem; }
+    .t-item .score { font-size: 0.85rem; color: var(--tone); margin-top: 4px; font-weight: 500; }
+
+    /* Strengths */
+    .strengths { display: flex; flex-wrap: wrap; gap: 12px; }
+    .strength {
+      display: flex; align-items: center; gap: 10px; padding: 12px 18px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+      font-size: 0.92rem; box-shadow: var(--shadow-sm);
+    }
+    .strength svg { width: 16px; height: 16px; color: var(--tone); flex: none; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .contact-card { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-card .ico {
+      width: 42px; height: 42px; border-radius: 12px; flex: none;
+      display: grid; place-items: center; background: var(--tone-soft); color: var(--tone);
+    }
+    .contact-card .ico svg { width: 20px; height: 20px; }
+    .contact-card .k {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--muted);
+    }
+    .contact-card .v { font-weight: 500; word-break: break-word; }
+    .contact-card a.v:hover { color: var(--tone); }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 760px) {
+      .intro-grid { grid-template-columns: 1fr; }
+      .portfolio-section { padding: 44px 0 6px; }
+    }
+  </style>
 </head>
 <body class="t-swapnakala">
 
@@ -52,18 +173,163 @@
     </div>
   </header>
 
-  <main class="container">
-    <!--
-      Hi Swapnakala! This is YOUR page.
-      1. Create your branch:   git checkout -b swapnakala
-      2. Build your page here (About me, Skills, Projects, Contact ...)
-      3. Push:                  git push -u origin swapnakala
-      4. Open a Pull Request into main
-    -->
-    <div class="empty-state">
-      <h2>Coming soon</h2>
-      <p>Swapnakala is building this page. Check back later.</p>
-    </div>
+  <main>
+    <!-- ============ About ============ -->
+    <section class="portfolio-section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="num">01</span><h2>About Me</h2><span class="rule"></span>
+        </div>
+        <div class="intro-grid">
+          <div class="card intro-card reveal">
+            <h2>Hi, I'm <em>Swapnakala Nagadasari</em> &mdash; MCA graduate &amp; aspiring software developer.</h2>
+            <p>I completed my Master of Computer Applications at Yogi Vemana University, Kadapa, with a CGPA of 7.7. I enjoy building web pages and working with Java, and I have a solid foundation in software testing and databases.</p>
+            <p>For my academic project, I built <strong>SOTS</strong> &mdash; a trust-based resource matchmaking system across multiple clouds, using Java, J2EE and MySQL. I'm a fast learner, self-motivated, and I love organising work and leading teams.</p>
+          </div>
+          <div class="intro-side reveal">
+            <div class="fact"><span class="k">Name</span><span class="v">Nagadasari Swapnakala</span></div>
+            <div class="fact"><span class="k">Location</span><span class="v">Hyderabad, Telangana</span></div>
+            <div class="fact"><span class="k">Degree</span><span class="v">MCA &middot; Yogi Vemana University</span></div>
+            <div class="fact"><span class="k">Languages</span><span class="v">English, Telugu, Hindi</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Skills ============ -->
+    <section class="portfolio-section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="num">02</span><h2>Skills</h2><span class="rule"></span>
+        </div>
+        <div class="skills-grid">
+          <div class="card skill-card reveal">
+            <h3>Languages</h3>
+            <div class="tag-wrap"><span class="tag">C</span><span class="tag">Core Java</span></div>
+          </div>
+          <div class="card skill-card reveal">
+            <h3>Web Technologies</h3>
+            <div class="tag-wrap"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">JSON</span><span class="tag">XML</span></div>
+          </div>
+          <div class="card skill-card reveal">
+            <h3>Databases</h3>
+            <div class="tag-wrap"><span class="tag">MySQL</span><span class="tag">SQLite3</span></div>
+          </div>
+          <div class="card skill-card reveal">
+            <h3>Testing &amp; Tools</h3>
+            <div class="tag-wrap"><span class="tag">Software Testing</span><span class="tag">MS Office</span><span class="tag">J2EE</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Projects ============ -->
+    <section class="portfolio-section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="num">03</span><h2>Projects</h2><span class="rule"></span>
+        </div>
+        <div class="card project-card reveal">
+          <h3>Service Operator Aware Trust Scheme (SOTS)</h3>
+          <p>A resource matchmaking system across multiple clouds. For multidimensional resource service operators, trust evaluation is modelled as a multi-attribute decision-making problem, with an adaptive trust evaluation approach based on information entropy theory. Using SOTS, a broker can accurately find the most trusted resources in advance and provide dependable resources to cloud users &mdash; reducing the limitations of schemes where trusted operators are weighted manually or subjectively.</p>
+          <div class="modules">
+            <div class="module"><b>Module 1:</b> User Request</div>
+            <div class="module"><b>Module 2:</b> Provider Services</div>
+            <div class="module"><b>Module 3:</b> Broker Matchmaking Services</div>
+            <div class="module"><b>Module 4:</b> Messaging Service Status</div>
+          </div>
+          <div class="project-meta">
+            <span class="chip">Java &amp; J2EE</span>
+            <span class="chip">HTML &middot; CSS &middot; JavaScript</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">Completed 2022</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Education ============ -->
+    <section class="portfolio-section" id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="num">04</span><h2>Education</h2><span class="rule"></span>
+        </div>
+        <div class="timeline">
+          <div class="t-item reveal">
+            <span class="year">2019 &ndash; 2022</span>
+            <h3>Master of Computer Applications (MCA)</h3>
+            <p class="place">Yogi Vemana University, Kadapa, Andhra Pradesh</p>
+            <p class="score">CGPA: 7.7</p>
+          </div>
+          <div class="t-item reveal">
+            <span class="year">2016 &ndash; 2019</span>
+            <h3>Bachelor of Science in Computer Science</h3>
+            <p class="place">Yogi Vemana University, Kadapa, Andhra Pradesh</p>
+            <p class="score">CGPA: 7.1</p>
+          </div>
+          <div class="t-item reveal">
+            <span class="year">2014 &ndash; 2016</span>
+            <h3>Intermediate (MPC)</h3>
+            <p class="place">Gowtham Junior College, Badvel, Andhra Pradesh</p>
+            <p class="score">CGPA: 60%</p>
+          </div>
+          <div class="t-item reveal">
+            <span class="year">2014</span>
+            <h3>SSC (Secondary School)</h3>
+            <p class="place">APSWR School, Badvel, Andhra Pradesh</p>
+            <p class="score">CGPA: 7.8</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Strengths ============ -->
+    <section class="portfolio-section" id="strengths">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="num">05</span><h2>Strengths</h2><span class="rule"></span>
+        </div>
+        <div class="strengths">
+          <span class="strength reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Good organising skills</span>
+          <span class="strength reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Self-motivated &amp; zeal to excel</span>
+          <span class="strength reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Leadership qualities</span>
+          <span class="strength reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Time management</span>
+          <span class="strength reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Good listener &amp; fast learner</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="portfolio-section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="num">06</span><h2>Contact</h2><span class="rule"></span>
+        </div>
+        <div class="contact-grid">
+          <div class="card contact-card reveal">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <div>
+              <p class="k">Email</p>
+              <a class="v" href="mailto:nswapna077@gmail.com">nswapna077@gmail.com</a>
+            </div>
+          </div>
+          <div class="card contact-card reveal">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2z"/></svg></span>
+            <div>
+              <p class="k">Phone</p>
+              <span class="v">(+91) 90147 23542</span>
+            </div>
+          </div>
+          <div class="card contact-card reveal">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div>
+              <p class="k">Location</p>
+              <span class="v">Hyderabad, Telangana</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -74,5 +340,25 @@
   </footer>
 
   <script src="../js/main.js"></script>
+
+  <script>
+    // Swapnakala's portfolio: reveal-on-scroll
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
