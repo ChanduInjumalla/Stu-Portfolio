@@ -22,12 +22,12 @@ Each of you has **one empty page** in this website. Your task is to turn that pa
 
 ## 👤 Who works on what
 
-| Employee    | Your branch  | Your ONLY file to edit       |
-|-------------|--------------|------------------------------|
-| Vijay       | `vijay`      | `students/vijay.html`        |
-| Swapnakala  | `swapnakala` | `students/swapnakala.html`   |
-| Bhaskar     | `bhaskar`    | `students/bhaskar.html`      |
-| Chandu      | `chandu`     | `students/chandu.html`       |
+| Employee   | Your branch    | Your ONLY file to edit       |
+| ---------- | -------------- | ---------------------------- |
+| Vijay      | `vijay`      | `students/vijay.html`      |
+| Swapnakala | `swapnakala` | `students/swapnakala.html` |
+| Bhaskar    | `bhaskar`    | `students/bhaskar.html`    |
+| Chandu     | `chandu`     | `students/chandu.html`     |
 
 ---
 
@@ -59,7 +59,7 @@ Mistral Vibe is a free AI coding agent that runs in your terminal.
 
 ### 1. Get a free API key
 
-1. Sign up at <https://console.mistral.ai> (the free plan is fine)
+1. Sign up at [https://console.mistral.ai](https://console.mistral.ai) (the free plan is fine)
 2. Go to **Code → Vibe CLI** and create an API key
 3. Copy the key and keep it private. **Never** put it in any file in this repo.
 
@@ -191,7 +191,7 @@ git push -u origin vijay
 
 ### Step 7: Open a Pull Request
 
-1. Go to <https://github.com/ChanduInjumalla/Stu-Portfolio>
+1. Go to [https://github.com/ChanduInjumalla/Stu-Portfolio](https://github.com/ChanduInjumalla/Stu-Portfolio)
 2. Click **"Compare & pull request"**
 3. Set **base: `main`** ← **compare: `your-name`**
 4. Write a short description and click **Create pull request**
