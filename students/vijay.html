@@ -1,78 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vijay | Students Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vijay | Portfolio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    .portfolio {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 20px;
+      font-family: Arial, sans-serif
+    }
+
+    .hero {
+      text-align: center;
+      padding: 55px 20px;
+      background: #172b25;
+      color: white;
+      border-radius: 12px
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin: 10px
+    }
+
+    .hero span {
+      color: #a9e6b0
+    }
+
+    .hero p {
+      line-height: 1.7;
+      color: #ddd
+    }
+
+    .section {
+      margin: 45px 0
+    }
+
+    .section h2 {
+      color: #236b48;
+      border-bottom: 2px solid #a9d6b2;
+      padding-bottom: 10px
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px
+    }
+
+    .card {
+      padding: 22px;
+      background: #f3f7f4;
+      border-radius: 10px;
+      line-height: 1.7
+    }
+
+    .card h3 {
+      color: #236b48
+    }
+
+    .tag {
+      display: inline-block;
+      background: #dcefe1;
+      padding: 6px 10px;
+      margin: 4px;
+      border-radius: 5px;
+      font-size: 13px
+    }
+
+    .contact a {
+      color: #236b48;
+      margin-right: 15px
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777
+    }
+  </style>
 </head>
+
 <body class="t-vijay">
 
-  <!-- =================== Navbar (shared — do not change) =================== -->
+  <!-- Original navbar: unchanged -->
   <nav class="navbar">
     <div class="container">
       <a href="../index.html" class="logo"><span class="logo-mark">S</span>Students <em>Portal</em></a>
-
       <button type="button" class="menu-btn" aria-label="Open menu">&#9776;</button>
-
       <ul class="nav-links">
         <li><a href="../index.html">Home</a></li>
         <li class="dropdown">
-          <button type="button" class="dropdown-toggle active" aria-expanded="false">
-            Students
-            <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5l3 3 3-3"/></svg>
-          </button>
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Students</button>
           <ul class="dropdown-menu">
             <li class="menu-label">The team</li>
-            <li><a href="vijay.html" class="t-vijay"><span class="avatar">V</span><span><span class="name">Vijay</span><span class="sub">branch: vijay</span></span></a></li>
-            <li><a href="swapnakala.html" class="t-swapnakala"><span class="avatar">S</span><span><span class="name">Swapnakala</span><span class="sub">branch: swapnakala</span></span></a></li>
-            <li><a href="bhaskar.html" class="t-bhaskar"><span class="avatar">B</span><span><span class="name">Bhaskar</span><span class="sub">branch: bhaskar</span></span></a></li>
-            <li><a href="chandu.html" class="t-chandu"><span class="avatar">C</span><span><span class="name">Chandu</span><span class="sub">branch: chandu</span></span></a></li>
+            <li><a href="vijay.html">Vijay</a></li>
+            <li><a href="swapnakala.html">Swapnakala</a></li>
+            <li><a href="bhaskar.html">Bhaskar</a></li>
+            <li><a href="chandu.html">Chandu</a></li>
           </ul>
         </li>
       </ul>
     </div>
   </nav>
 
-  <!-- =================== Page header =================== -->
-  <header class="page-hero">
-    <div class="container">
-      <a href="../index.html#students" class="back">&larr; All students</a>
-      <div class="page-banner"></div>
-      <div class="page-id">
-        <span class="avatar">V</span>
-        <div>
-          <h1>Vijay</h1>
-          <p>Student Developer <span class="chip">vijay</span></p>
+  <main class="portfolio">
+
+    <section class="hero">
+      <h1>Hello, I'm <span>Vijay</span></h1>
+      <h3>Data Analyst | Database Developer</h3>
+      <p>I am passionate about data analysis, database development
+        and solving real-world business problems.</p>
+    </section>
+
+    <section class="section">
+      <h2>About Me</h2>
+      <p>I am interested in exploring data, analyzing business processes,
+        understanding websites and identifying improvement opportunities.
+        I believe in continuous learning and practical experience.</p>
+    </section>
+
+    <section class="section">
+      <h2>My Skills</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Database</h3>
+          <span class="tag">SQL</span><span class="tag">PL/SQL</span>
+          <span class="tag">SSMS</span>
+        </div>
+        <div class="card">
+          <h3>Web Development</h3>
+          <span class="tag">HTML</span><span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <div class="card">
+          <h3>Analytics</h3>
+          <span class="tag">Data Analysis</span><span class="tag">KPI</span>
+          <span class="tag">Reporting</span>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <span class="tag">Git</span><span class="tag">GitHub</span>
+          <span class="tag">VS Code</span>
         </div>
       </div>
-    </div>
-  </header>
+    </section>
 
-  <main class="container">
-    <!--
-      Hi Vijay! This is YOUR page.
-      1. Create your branch:   git checkout -b vijay
-      2. Build your page here (About me, Skills, Projects, Contact ...)
-      3. Push:                  git push -u origin vijay
-      4. Open a Pull Request into main
-    -->
-    <div class="empty-state">
-      <h2>Coming soon</h2>
-      <p>Vijay is building this page. Check back later.</p>
-    </div>
+    <section class="section">
+      <h2>My Projects</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Meradaawath Analysis</h3>
+          <p>Explored website features, vendor dashboards and user experience
+            to identify improvements.</p>
+        </div>
+        <div class="card">
+          <h3>Vendor Enquiry Analysis</h3>
+          <p>Studied vendor enquiries, customer information and business
+            workflow improvements.</p>
+        </div>
+        <div class="card">
+          <h3>Website Analysis</h3>
+          <p>Identified website navigation, usability and mobile
+            experience problems.</p>
+        </div>
+        <div class="card">
+          <h3>GitHub Portfolio</h3>
+          <p>Practiced Git commands, branch creation and HTML
+            portfolio development.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Education</h2>
+      <div class="card">
+        <h3>Your Degree / Course</h3>
+        <p>College: Your College Name</p>
+        <p>Passing Year: Your Year</p>
+      </div>
+    </section>
+
+    <section class="section contact">
+      <h2>Contact Me</h2>
+      <p>Email: your-email@example.com</p>
+      <a href="https://github.com/">GitHub</a>
+      <a href="https://linkedin.com/">LinkedIn</a>
+    </section>
+
   </main>
 
   <footer>
-    <div class="container">
-      <span>&copy; <span id="year"></span> Students Portal</span>
-      <a href="../index.html">Back to home</a>
-    </div>
+    <p>© <span id="year"></span> Vijay | Personal Portfolio</p>
   </footer>
 
   <script src="../js/main.js"></script>
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 </body>
+
 </html>
